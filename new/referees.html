@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08121d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./img/hsl-logo.svg" type="image/svg+xml">
 <meta name="robots" content="noindex,nofollow">
 <title>審判の担当 | 北海道サッカーリーグ</title>
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./hsl.css?v=20261129">
+<link rel="stylesheet" href="./hsl.css?v=20261129b">
 <style>
 /* 審判の担当だけの部品（色・影・角丸は hsl.css の変数だけ） */
 .main{padding-top:24px}
@@ -39,7 +39,7 @@
 /* 並べかえ */
 .rf .sortb{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
 .rf .sortb button{border:0;background:var(--card2);color:var(--ink);border-radius:var(--r-pill);padding:0 16px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
-.rf .sortb button[aria-pressed=true]{background:var(--ink);color:var(--navy)}
+.rf .sortb button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
 /* 表 */
 .rf .card{overflow:hidden}
 .rf table{border-collapse:collapse;width:100%;font-size:14px}
@@ -50,7 +50,7 @@
 .rf th.l,.rf td.l{text-align:left}
 .rf td{font-family:var(--num);font-size:16px;font-weight:700}
 .rf td.nm,.rf td.yr,.rf tr.det td,.rf td[colspan]{font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px}
-.rf td.nm button{border:0;background:none;padding:0;min-height:44px;font:inherit;font-weight:700;color:var(--logo-b);text-align:left;cursor:pointer}
+.rf td.nm button{border:0;background:none;padding:0;min-height:44px;font:inherit;font-weight:700;color:var(--link);text-align:left;cursor:pointer}
 .rf td.nm button:after{content:"▼";font-size:12px;display:inline-block;transform:scale(.8);margin-left:6px;color:var(--muted)}
 .rf td.nm button[aria-expanded=true]:after{content:"▲"}
 .rf td.nm{padding-top:0;padding-bottom:0}
@@ -60,16 +60,16 @@
 .rf .ml{list-style:none;margin:0;padding:0;font-size:13px}
 .rf .ml li{display:grid;grid-template-columns:86px 1fr 52px;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
 .rf .ml li:last-child{border-bottom:0}
-.rf .ml a{color:var(--logo-b);font-weight:700}
+.rf .ml a{color:var(--link);font-weight:700}
 .rf .ml .role{font-weight:700;text-align:right}
 .rf .ml small{display:block;color:var(--muted);font-size:12px}
 .rf .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.rf .note a{color:var(--logo-b)}
+.rf .note a{color:var(--link)}
 @media(max-width:560px){.rf td.yr,.rf th.yr{display:none}.rf th,.rf td{padding:9px 6px}.rf th:first-child,.rf td:first-child{padding-left:12px}.rf th:last-child,.rf td:last-child{padding-right:12px}.rf .ml li{grid-template-columns:72px 1fr 46px}.rf .sortb button{padding:0 12px;font-size:13px}}
 </style>
 </head>
 <body>
-<script src="./hdr.js?v=20261129"></script>
+<script src="./hdr.js?v=20261129b"></script>
 <script>hslChrome('')</script>
 
 <section class="phead"><div class="wrap">

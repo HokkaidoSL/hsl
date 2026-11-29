@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08121d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./img/hsl-logo.svg" type="image/svg+xml">
 <title>大会記録 | 北海道サッカーリーグ</title>
 <meta name="description" content="北海道サッカーリーグの大会の日程・結果・順位表・星取表・トーナメント・得点ランキング・警告退場">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./hsl.css?v=20261129">
+<link rel="stylesheet" href="./hsl.css?v=20261129b">
 <style>
 /* 大会記録のページだけの部品（色・影・角丸は hsl.css の変数だけ。DESIGN.md） */
 button{cursor:pointer}
@@ -35,7 +35,7 @@ button{cursor:pointer}
 .crest{position:relative;overflow:visible}
 .crest.img{overflow:visible}
 .crest.img img{border-radius:50%}
-.crest .bdg{position:absolute;right:-8px;bottom:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:var(--r-pill);background:var(--logo-y);color:var(--navy);font:800 12px/18px var(--num);font-style:normal;text-align:center;white-space:nowrap}
+.crest .bdg{position:absolute;right:-8px;bottom:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:var(--r-pill);background:var(--logo-y);color:var(--on-y);font:800 12px/18px var(--num);font-style:normal;text-align:center;white-space:nowrap}
 .crest.xs .bdg{display:none}
 .crest.xs,.crest.sm{font-size:12px}
 .crest.two{letter-spacing:-.06em}
@@ -51,27 +51,27 @@ button{cursor:pointer}
 .cmenu .season select{flex:1;min-width:0;appearance:none;border:0;border-radius:var(--r-pill);background:var(--card2);color:var(--ink);font-size:14px;font-weight:700;min-height:44px;padding:0 32px 0 16px;
   background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .cmenu>div{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:8px}
-.cmenu h3{margin:4px 8px 8px;font:700 12px/1 var(--num);letter-spacing:.12em;color:var(--logo-b)}
+.cmenu h3{margin:4px 8px 8px;font:700 12px/1 var(--num);letter-spacing:.12em;color:var(--link)}
 .cmenu a{display:block;padding:8px 16px;border-radius:var(--r-pill);color:var(--ink);min-height:44px}
 .cmenu a+a{margin-top:2px}
 .cmenu a b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmenu a small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
 .cmenu a:hover{background:var(--card2)}
-.cmenu a[aria-current=page]{background:var(--ink);color:var(--navy)}
-.cmenu a[aria-current=page] small{color:var(--navy)}
+.cmenu a[aria-current=page]{background:var(--ink);color:var(--on-ink)}
+.cmenu a[aria-current=page] small{color:var(--on-ink)}
 
 /* 表紙（ページの見出しの帯） */
 .cover{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:24px;position:relative}
 .cover:before{content:"";position:absolute;left:0;top:24px;width:4px;height:44px;border-radius:0 2px 2px 0;background:var(--cc,var(--ink))}
-.cover .eyebrow{font:700 12px/1.4 var(--num);letter-spacing:.12em;color:var(--logo-b)}
+.cover .eyebrow{font:700 12px/1.4 var(--num);letter-spacing:.12em;color:var(--link)}
 .cover h1{margin:6px 0 0;font-size:32px;font-weight:900;line-height:1.3}
 .cover p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .cover p:empty{display:none}
 .subtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0;padding:2px}
 .subtabs::-webkit-scrollbar{display:none}
 .subtabs a{flex:none;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--card2);color:var(--ink);padding:0 16px;min-height:40px;font-size:14px;font-weight:700;white-space:nowrap}
-.subtabs a:hover{color:var(--logo-b)}
-.subtabs a[aria-current=page]{background:var(--ink);color:var(--navy)}
+.subtabs a:hover{color:var(--link)}
+.subtabs a[aria-current=page]{background:var(--ink);color:var(--on-ink)}
 @media(max-width:900px){
   .lay{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
   .cmenu{position:static;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
@@ -94,7 +94,7 @@ button{cursor:pointer}
 .calbox[hidden]{display:none}
 .calbox .cl{font-weight:700;color:var(--ink)}
 .calbox a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--card2);color:var(--ink);font-weight:700}
-.calbox a:hover{color:var(--logo-b)}
+.calbox a:hover{color:var(--link)}
 .calbox small{flex-basis:100%;color:var(--muted);font-size:12px}
 .calbox .calsel{max-width:100%;min-height:44px;font-size:13px;font-weight:700;padding:0 16px;border-radius:var(--r-pill);border:0;background:var(--card2);color:var(--ink)}
 .calbox .calone{font-size:13px;color:var(--muted)}
@@ -133,7 +133,7 @@ button{cursor:pointer}
 .lvtag{display:inline-block;background:var(--red-bg);color:#fff;font-size:12px;font-weight:700;border-radius:var(--r-pill);padding:2px 10px;margin-top:8px}
 .mrow .sc.pend{font-size:14px;font-weight:700;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
 .mrow .meta{grid-column:2 / 5;font-size:12px;color:var(--muted);margin-top:-6px;text-align:center}
-.mrow .meta .go{color:var(--logo-b);font-weight:700}
+.mrow .meta .go{color:var(--link);font-weight:700}
 .mrow.tbd .tm{grid-column:2 / 5;justify-content:flex-start;color:var(--muted);font-weight:500}
 .dayhead{padding:8px 16px;font-size:13px;font-weight:700;background:var(--card2);color:var(--ink)}
 
@@ -158,7 +158,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .grid td.l,.grid th.l{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
 .grid th.l{background:var(--card2)}
 @media(max-width:600px){.grid td.l .tn{max-width:7.5em}.grid td.l .tn a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-.grid .w{font-weight:800;color:var(--logo-g)}
+.grid .w{font-weight:800;color:var(--g-ink)}
 .grid div.l{color:var(--red);font-weight:700}
 .grid .d{color:var(--ink)}
 .grid .up{color:var(--muted);font-size:12px}
@@ -169,7 +169,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
 .g2>section{min-width:0}
 @media(max-width:1100px){.g2{grid-template-columns:minmax(0,1fr);gap:0}}
-.sh .more2{margin-left:auto;font-size:13px;font-weight:700;color:var(--logo-b);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.sh .more2{margin-left:auto;font-size:13px;font-weight:700;color:var(--link);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .rdnav{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line)}
 .rdnav b{font-size:14px}
 .rdnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;line-height:1}
@@ -182,7 +182,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .sc1:nth-child(-n+2){border-top:0}
 .sc1:nth-child(2n){border-left:1px solid var(--line)}
 .sc1 .r{font:800 16px/1 var(--num);color:var(--muted);text-align:center}
-.sc1.top .r{color:var(--logo-y)}
+.sc1.top .r{color:var(--y-ink)}
 .sc1 b{display:block;font-size:13px}
 .sc1 small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .sc1 .g{font:800 22px/1 var(--num)}
@@ -202,12 +202,12 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .kids>*:first-child:before{top:50%;bottom:-8px}
 .kids>*:last-child:before{bottom:50%;top:-8px}
 .kids>*:only-child:before{display:none}
-.kids>.node.won:after{border-top:3px solid var(--logo-y)}
-.kids>.node.won:before{border-right:3px solid var(--logo-y)}
+.kids>.node.won:after{border-top:3px solid var(--y-line)}
+.kids>.node.won:before{border-right:3px solid var(--y-line)}
 .mt{position:relative}
 .kids+.mt:before{content:"";position:absolute;left:-16px;top:50%;width:16px;border-top:2px solid var(--lc)}
 .mc{width:220px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;display:block}
-.mc.link{cursor:pointer}.mc.link:hover{border-color:var(--logo-b)}
+.mc.link{cursor:pointer}.mc.link:hover{border-color:var(--link)}
 .mc .rd2{display:flex;justify-content:space-between;gap:6px;padding:4px 8px;font-size:12px;color:var(--muted);background:var(--card2)}
 .mc .rd2 b{color:var(--ink);font-weight:700}
 .bl{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;font-size:13px;color:var(--muted);font-weight:500;border-left:4px solid transparent}
@@ -217,14 +217,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .bl .crest:empty{background:var(--card2)}
 .bl b{font:800 18px/1 var(--num)}
 .bl b small{font:600 12px var(--num);margin-left:2px}
-.bl.win{color:var(--logo-y);font-weight:900;border-left-color:var(--logo-y)}
+.bl.win{color:var(--y-ink);font-weight:900;border-left-color:var(--y-line)}
 .seed{display:flex;align-items:center;gap:8px;width:220px;padding:6px 8px;border:1px dashed var(--faint);border-radius:var(--r-sm);font-size:13px;font-weight:700;background:var(--bg)}
 .kids>.seed{margin-right:16px}
 .kids>.seed:before,.kids>.seed:after{right:-17px}
 .seed small{order:2;margin-left:auto;font-size:12px;color:var(--muted);font-weight:500}
 .champ2{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:120px;margin-left:16px;position:relative;padding:12px;background:var(--card2);border-radius:var(--r-sm)}
-.champ2:before{content:"";position:absolute;left:-16px;top:50%;width:16px;border-top:3px solid var(--logo-y)}
-.champ2 small{font-size:12px;color:var(--logo-y);font-weight:700}
+.champ2:before{content:"";position:absolute;left:-16px;top:50%;width:16px;border-top:3px solid var(--y-line)}
+.champ2 small{font-size:12px;color:var(--y-ink);font-weight:700}
 .champ2 b{font-size:14px}
 .swipe{display:none;font-size:12px;color:var(--muted);margin:4px 0 0}
 @media(max-width:900px){.swipe{display:block}}
@@ -233,7 +233,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 /* ランキング */
 .rank td.nm{text-align:left;font-weight:700}
 .rank td.cnt{font-family:var(--num);font-size:20px;font-weight:800}
-.rank tr.top td.rk{color:var(--logo-y)}
+.rank tr.top td.rk{color:var(--y-ink)}
 
 /* 警告・退場 */
 .ct{border-collapse:collapse;font-size:13px;width:auto}
@@ -241,9 +241,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .ct th{font-size:12px;font-weight:700;background:var(--card2);color:var(--muted)}
 .ct td.l,.ct th.l{text-align:left;position:sticky;left:0;z-index:1}
 .ct td.l{background:var(--card)}
-.ct td.cc{background:var(--logo-y);color:var(--navy);font-weight:800}
+.ct td.cc{background:var(--logo-y);color:var(--on-y);font-weight:800}
 .ct td.ss{background:var(--red-bg);color:#fff;font-weight:800}
-.ct td.stop{background:var(--ink);color:var(--navy);font-weight:800}
+.ct td.stop{background:var(--ink);color:var(--on-ink);font-weight:800}
 .ct td.stop.done{background:transparent;color:var(--muted);outline:1px solid var(--muted);outline-offset:-3px}
 .ct .rd{display:block;font-weight:800;color:var(--ink)}
 .ct .opp{display:block;font-size:12px;color:var(--muted)}
@@ -253,7 +253,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .codes b{display:inline-block;min-width:2.4em;color:var(--ink)}
 
 /* 試合詳細 */
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--logo-b);font-weight:700;margin:8px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700;margin:8px 0}
 .mh{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:24px 16px;text-align:center;position:relative}
 .mh .meta{color:var(--muted);font-size:12px}
 .mh .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:16px 0 8px}
@@ -303,7 +303,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .awrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .awrow:first-child{border-top:0}
 .awk{flex:none;min-width:118px;text-align:center;font-size:13px;font-weight:900;padding:4px 12px;border-radius:var(--r-pill);background:var(--card2);color:var(--ink)}
-.awk.hot{background:var(--logo-y);color:var(--navy)}
+.awk.hot{background:var(--logo-y);color:var(--on-y)}
 .awb{display:flex;align-items:center;gap:12px;min-width:0}
 .awb b{display:block;font-size:16px}
 .awb small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
@@ -336,11 +336,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .ana-bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--logo-b);min-width:2px}
 .ana-bars b{font-family:var(--num);font-size:16px;text-align:right}
 .plink{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}
-.plink:hover{color:var(--logo-b);border-bottom-color:var(--logo-b)}
+.plink:hover{color:var(--link);border-bottom-color:var(--link)}
 </style>
 </head>
 <body>
-<script src="./hdr.js?v=20261129"></script>
+<script src="./hdr.js?v=20261129b"></script>
 <script>hslChrome(new URLSearchParams(location.search).get('tab')==='standings'?'./results.html?tab=standings':'./results.html?tab=schedule')</script>
 
 <div class="wrap lay">
@@ -464,7 +464,7 @@ function setQS(){try{const q=new URLSearchParams();if(S.comp)q.set('comp',S.comp
 /* 大会の印の色（DESIGN.md 2.「大会の印の色」。applyCompColor が --cc を決める） */
 const COMP_COLORS=[[/北海道サッカー選手権|-HC$/,'var(--logo-y)'],[/全国クラブ|-CC$/,'var(--logo-y)'],[/全国社会人|-SC$/,'var(--logo-y)'],
   [/決勝大会|-BF$/,'var(--logo-b)'],[/道東|道北|-DT$/,'var(--logo-g)'],[/道南|-DN$/,'var(--logo-g)'],[/札幌|道央|-SD$/,'var(--logo-g)'],[/北海道サッカーリーグ|-TOP$/,'var(--ink)']];
-function compColor(c){const t=c?(c.name||'')+' '+(c.id||''):'';const r=COMP_COLORS.find(x=>x[0].test(t));const k=r?r[1]:'var(--ink)';return {c:k,on:'var(--navy)',t:k};}
+function compColor(c){const t=c?(c.name||'')+' '+(c.id||''):'';const r=COMP_COLORS.find(x=>x[0].test(t));const k=r?r[1]:'var(--ink)';return {c:k,on:k==='var(--ink)'?'var(--on-ink)':'var(--on-y)',t:k};}
 function applyCompColor(){const k=compColor(COMPS.find(c=>c.id===S.comp)),st=document.documentElement.style;st.setProperty('--cc',k.c);st.setProperty('--cc-on',k.on);st.setProperty('--cc-t',k.t);}
 function showErr(e){$('main').innerHTML='<div class="card empty">読み込めませんでした。時間をおいて、もう一度開いてください。<br><small>'+esc(e&&e.message||e)+'</small></div>';}
 
@@ -801,7 +801,7 @@ function rMatch(){
   const evs=[].concat(lvGoals,
     (d.goals||[]).map(g=>({s:g.sort,side:g.side,min:g.minute,html:'<span class="goal">⚽ '+esc(g.scorer)+'</span>'+(g.type&&!/^(シュート|通常)$/.test(g.type)&&!g.og?' <small class="note">'+esc(g.type)+'</small>':'')+(g.assist?'<br><small style="color:var(--muted)">アシスト '+esc(g.assist)+'</small>':'')})),
     (d.cards||[]).map(c=>({s:c.sort,side:c.side,min:c.minute,html:'<span class="ico '+(c.kind==='C'?'c':'s')+'"></span>'+esc(c.name)+' <small style="color:var(--muted)">'+esc(c.mark)+'</small>'})),
-    (d.subs||[]).map(x=>({s:x.sort,side:x.side,min:x.minute,html:'<span style="color:var(--logo-g)">▲ '+esc(x.in)+'</span><br><span style="color:var(--muted)">▼ '+esc(x.out)+'</span>'}))
+    (d.subs||[]).map(x=>({s:x.sort,side:x.side,min:x.minute,html:'<span style="color:var(--g-ink)">▲ '+esc(x.in)+'</span><br><span style="color:var(--muted)">▼ '+esc(x.out)+'</span>'}))
   ).sort((a,b)=>a.s-b.s);
   const tl=evs.length?'<div class="sh"><h2>試合経過</h2></div><div class="card"><ul class="tl">'+evs.map(e=>'<li><span class="h">'+(e.side==='home'?e.html:'')+'</span><span class="min">'+esc(e.min)+(/^\d/.test(e.min||'')?"'":'')+'</span><span>'+(e.side==='away'?e.html:'')+'</span></li>').join('')+'</ul></div>':'';
   const STL=[['shots','シュート'],['gk','ゴールキック'],['ck','コーナーキック'],['dfk','直接FK'],['ifk','間接FK'],['off','オフサイド'],['pk','PK']];
@@ -816,7 +816,7 @@ function rMatch(){
   })():'';
   const lu=d.lineups?'<div class="sh"><h2>メンバー</h2></div><div class="lu">'+['home','away'].map(sdn=>{
     const L=d.lineups[sdn],T=sdn==='home'?H:A;
-    const row=p=>'<tr><td class="no">'+esc(p.no)+'</td><td class="ps">'+esc(p.pos)+'</td><td>'+playerLink(T,p.name)+(p.goals?' <span class="ev">⚽'+(p.goals>1?'×'+p.goals:'')+'</span>':'')+(p.cards||[]).map(c=>'<span class="ico '+(c==='C'?'c':'s')+'"></span>').join('')+(p.out?' <span class="ev">▼'+esc(p.out)+"'</span>":'')+(p.in?' <span class="ev" style="color:var(--logo-g)">▲'+esc(p.in)+"'</span>":'')+'</td></tr>';
+    const row=p=>'<tr><td class="no">'+esc(p.no)+'</td><td class="ps">'+esc(p.pos)+'</td><td>'+playerLink(T,p.name)+(p.goals?' <span class="ev">⚽'+(p.goals>1?'×'+p.goals:'')+'</span>':'')+(p.cards||[]).map(c=>'<span class="ico '+(c==='C'?'c':'s')+'"></span>').join('')+(p.out?' <span class="ev">▼'+esc(p.out)+"'</span>":'')+(p.in?' <span class="ev" style="color:var(--g-ink)">▲'+esc(p.in)+"'</span>":'')+'</td></tr>';
     return '<div class="card"><h3>'+crest(T,'xs')+esc(T.short)+'</h3><h4>先発</h4><table>'+L.starters.map(row).join('')+'</table>'+(L.bench.length?'<h4>控え</h4><table>'+L.bench.map(row).join('')+'</table>':'')+'</div>';
   }).join('')+'</div>':'';
   const pk=d.pk&&d.pk.length?'<div class="sh"><h2>PK戦</h2></div><div class="lu">'+['home','away'].map(sdn=>'<div class="card"><h3>'+esc((sdn==='home'?H:A).short)+'</h3><table>'+d.pk.filter(k=>k.side===sdn).map(k=>'<tr><td class="no">'+k.order+'</td><td>'+esc(k.name)+'</td><td>'+(/成功|○/.test(k.result)?'○':'×')+'</td></tr>').join('')+'</table></div>').join('')+'</div>':'';

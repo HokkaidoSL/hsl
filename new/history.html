@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08121d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./img/hsl-logo.svg" type="image/svg+xml">
 <meta name="robots" content="noindex,nofollow">
 <title>歴代成績 | 北海道サッカーリーグ</title>
@@ -21,20 +21,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./hsl.css?v=20261129">
+<link rel="stylesheet" href="./hsl.css?v=20261129b">
 <style>
 /* 歴代成績だけの部品（色・影・角丸は hsl.css の変数だけ） */
 .main{padding-top:24px}
 .crumb{font-size:12px;color:var(--muted);margin-bottom:12px}
 .crumb a:hover{color:var(--ink);text-decoration:underline}
 /* 歴代記録（2000〜2026年度は archive.json、2027年度からはシステムが書き出す 年度.json） */
-.arc{--w:var(--logo-g);--l:var(--red);--hi:var(--logo-b);font-size:14px;line-height:1.6}
-.arc a.lk{color:var(--logo-b);font-weight:700;white-space:nowrap}
+.arc{--w:var(--g-ink);--l:var(--red);--hi:var(--link);font-size:14px;line-height:1.6}
+.arc a.lk{color:var(--link);font-weight:700;white-space:nowrap}
 /* 年度別・歴代優勝・カップ戦の切り替え（ピル型） */
 .arc .views{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin-bottom:16px}
 .arc .views::-webkit-scrollbar{display:none}
 .arc .views button{flex:none;border:0;border-radius:var(--r-pill);background:var(--card2);color:var(--ink);padding:0 20px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.arc .views button[aria-selected=true]{background:var(--ink);color:var(--navy)}
+.arc .views button[aria-selected=true]{background:var(--ink);color:var(--on-ink)}
 /* 年度のしぼり込み */
 .arc .yearbar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .arc .yearbar select{appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 36px 0 16px;border:0;border-radius:var(--r-pill);background-color:var(--card2);color:var(--ink);min-width:0;flex:1;max-width:280px;cursor:pointer;
@@ -48,7 +48,7 @@
 .arc .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:14px 0 10px}
 .arc .chips::-webkit-scrollbar{display:none}
 .arc .chips button{flex:none;border:0;border-radius:var(--r-pill);background:var(--card2);color:var(--ink);padding:0 16px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.arc .chips [aria-selected=true]{background:var(--ink);color:var(--navy)}
+.arc .chips [aria-selected=true]{background:var(--ink);color:var(--on-ink)}
 .arc .chips .na{font-size:12px;margin-left:4px;opacity:.75;font-weight:500}
 /* カード（表のわく） */
 .arc .card{padding:0 16px 16px;overflow:hidden}
@@ -65,7 +65,7 @@
 .arc td.team{text-align:left;font-weight:700}
 .arc td.pts{font-weight:800;font-size:17px}
 .arc tr.first td.team{color:var(--hi)}
-.arc td a{color:var(--logo-b)}
+.arc td a{color:var(--link)}
 .arc .tag{display:inline-block;font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
 .arc h3{font-size:18px;font-weight:900;margin:24px 0 12px}
 .arc .card h3{font-size:16px;margin:16px 0 8px}
@@ -98,9 +98,9 @@
 .arc td.cw{white-space:normal;min-width:140px;line-height:1.45}
 .arc td.cw .t{display:block;margin-left:0}
 .arc .blk-champ{margin:12px 0 2px;font-size:14px}.arc .blk-champ b{color:var(--hi)}
-.arc .more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;font-weight:700;color:var(--logo-b)}
+.arc .more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;font-weight:700;color:var(--link)}
 .arc .source{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.7}
-.arc .source a{text-decoration:underline;color:var(--logo-b)}
+.arc .source a{text-decoration:underline;color:var(--link)}
 .arc .cupt td.cw>span{display:block;padding:1px 0}
 .arc .cupt td.cw>span+span{border-top:1px dashed var(--line);margin-top:3px;padding-top:4px}
 .arc .cupt .t{display:inline!important;margin:0 4px 0 0}
@@ -108,7 +108,7 @@
 </style>
 </head>
 <body>
-<script src="./hdr.js?v=20261129"></script>
+<script src="./hdr.js?v=20261129b"></script>
 <script>hslChrome('./history.html')</script>
 
 <section class="phead"><div class="wrap">
@@ -220,7 +220,7 @@ async function drawCups(){
       const fin=(x.d.matches||[]).filter(m=>/決勝|代表決定/.test(m.round||'')&&!/準決勝|3位|三位/.test(m.round||'')&&m.score);
       const reps=fin.map(m=>({w:win(m),l:lose(m),m})).filter(r=>r.w);
       h+='<tr><td class="l num"><a href="./results.html?comp='+encodeURIComponent(x.c.id)+'" style="text-decoration:underline">'+y+'</a></td><td class="l num">'+(ed?'第'+ed+'回':'')+'</td>'+
-        '<td class="team cw" style="color:var(--logo-b)">'+(reps.length?reps.map(r=>'<span>'+esc(r.w.name)+'</span>').join(''):'－')+'</td>'+
+        '<td class="team cw" style="color:var(--link)">'+(reps.length?reps.map(r=>'<span>'+esc(r.w.name)+'</span>').join(''):'－')+'</td>'+
         '<td class="l cw">'+reps.map(r=>'<span>'+(fin.length>1?'<span class="t" style="display:inline;margin:0 4px 0 0">'+esc(String(r.m.round).replace(/\s*(代表決定戦|決勝)$/,''))+'</span>':'')+esc(r.l.short||r.l.name)+'　'+esc(sc(r.m,r.w))+'</span>').join('')+'</td></tr>';
     }
     $('cup'+code).innerHTML=h+'</tbody>';
@@ -381,7 +381,7 @@ function drawHistory(){
     const mvpL=s.awards?s.awards.mvp.map(p=>esc(p[0])+'<span class="t">'+esc(p[1])+'</span>'):s.awardsList?((s.awardsList.find(a=>/MVP|最優秀選手/.test(a.award))||{}).list||[]).map(p=>esc(p.name)+'<span class="t">'+esc(p.team||'')+'</span>'):[];
     const nm=k=>r[k]?esc(r[k].team):'';
     h+='<tr><td class="l num"><a href="?year='+s.year+'" data-y="'+s.year+'" style="text-decoration:underline">'+s.year+'</a></td><td class="l num">'+(s.edition?'第'+s.edition+'回':'')+'</td>'+
-      (ing?'<td class="l" colspan="3" style="color:var(--muted)">シーズン中（首位 '+nm(0)+'）</td>':'<td class="team" style="color:var(--logo-b)">'+esc(s.champions[0]||nm(0))+'</td><td class="l">'+nm(1)+'</td><td class="l">'+nm(2)+'</td>')+
+      (ing?'<td class="l" colspan="3" style="color:var(--muted)">シーズン中（首位 '+nm(0)+'）</td>':'<td class="team" style="color:var(--link)">'+esc(s.champions[0]||nm(0))+'</td><td class="l">'+nm(1)+'</td><td class="l">'+nm(2)+'</td>')+
       '<td class="l cw">'+sc+'</td><td class="l cw">'+(mvpL.length?mvpL.join(''):dash)+'</td></tr>';
   });
   $('hist').innerHTML=h+'</tbody>';
@@ -389,7 +389,7 @@ function drawHistory(){
   SEASONS.slice().reverse().forEach(s=>{
     const bl=BLOCKS[s.year],f=FINALS[s.year];if(!bl)return;
     const fin=f&&f.groups[0].rows.length?f.groups.map(g=>esc(g.rows[0].team)).join('<br>'):'－';
-    hb+='<tr><td class="l num">'+s.year+'</td><td class="l cw" style="color:var(--logo-b)">'+fin+'</td><td class="l cw">'+bl.map(b=>'<span style="display:inline-block;margin-right:14px"><span style="color:var(--muted);font-size:12px">'+esc(b.name.replace('ブロック',''))+'</span> '+esc(b.champ||'－')+'</span>').join('')+'</td></tr>';
+    hb+='<tr><td class="l num">'+s.year+'</td><td class="l cw" style="color:var(--link)">'+fin+'</td><td class="l cw">'+bl.map(b=>'<span style="display:inline-block;margin-right:14px"><span style="color:var(--muted);font-size:12px">'+esc(b.name.replace('ブロック',''))+'</span> '+esc(b.champ||'－')+'</span>').join('')+'</td></tr>';
   });
   $('histBlk').innerHTML=hb+'</tbody>';
   $('hist').onclick=e=>{const a=e.target.closest('a[data-y]');if(!a)return;e.preventDefault();state.year=+a.dataset.y;state.tab='standings';view('season');render();$('arc').scrollIntoView({behavior:'smooth'})};

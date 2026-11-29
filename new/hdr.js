@@ -188,7 +188,7 @@
     // フッター・下のメニュー・重ねて出す画面（すぐ入れて、読み終わったらいちばん下へ移す）
     const tail=document.createElement('div');tail.id='hslTail';
     tail.innerHTML=
-      '<footer class="ft"><div class="tri" aria-hidden="true"></div><div class="wrap in">'+
+      '<footer class="ft dk"><div class="tri" aria-hidden="true"></div><div class="wrap in">'+
         '<div class="fb"><a class="brand" href="./"><span class="lg"><img src="./img/hsl-logo.svg" alt="" width="28" height="32"></span><span><b>北海道サッカーリーグ</b><small>HOKKAIDO SOCCER LEAGUE</small></span></a>'+
           '<p>日程・結果・記録は、連盟の大会運営システムと公式記録から自動で反映しています。</p><p id="updated"></p></div>'+
         '<nav aria-label="試合と記録"><b>試合と記録</b><a href="./results.html?tab=schedule">日程・結果</a><a href="./results.html?tab=standings">順位表</a><a href="./#calendar">カレンダー</a><a href="./history.html">歴代成績</a><a href="./referees.html">審判の担当</a></nav>'+

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08121d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./img/hsl-logo.svg" type="image/svg+xml">
 <meta name="robots" content="noindex,nofollow">
 <title>連盟について | 北海道サッカーリーグ</title>
@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./hsl.css?v=20261129">
+<link rel="stylesheet" href="./hsl.css?v=20261129b">
 <style>
 /* 連盟についてのページだけの部品（色・影・角丸は hsl.css の変数だけ。DESIGN.md） */
-.demo{background:var(--card2);color:var(--logo-y);font-size:12px;font-weight:700;text-align:center;padding:8px 16px;margin-top:12px}
+.demo{background:var(--card2);color:var(--y-ink);font-size:12px;font-weight:700;text-align:center;padding:8px 16px;margin-top:12px}
 .crumb{font-size:12px;color:var(--muted);margin-bottom:12px}
-.crumb a{color:var(--logo-b)}
+.crumb a{color:var(--link)}
 .crumb a:hover{text-decoration:underline}
 main.main{padding-top:24px}
 .card{overflow:hidden}
@@ -40,8 +40,8 @@ main.main{padding-top:24px}
 .ov h3{margin:0 0 12px;font-size:18px;font-weight:900;line-height:1.4;display:flex;align-items:center;gap:10px}
 .ov h3:before{content:"";width:4px;height:18px;background:var(--logo-y);border-radius:2px;flex:none}
 .ov p{margin:0;font-size:16px;line-height:1.7}
-.ov p a,.ct p a,.docs small a{color:var(--logo-b);text-decoration:underline;word-break:break-all}
-.ov .lk{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:14px;color:var(--logo-b);font-weight:700}
+.ov p a,.ct p a,.docs small a{color:var(--link);text-decoration:underline;word-break:break-all}
+.ov .lk{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:14px;color:var(--link);font-weight:700}
 .league+.league{margin-top:24px}
 .league h3{font-size:16px;font-weight:900;margin:0 0 12px;display:flex;gap:8px;align-items:baseline;line-height:1.4}
 .league h3:before{content:"";width:4px;height:16px;background:var(--logo-g);border-radius:2px;align-self:center;flex:none}
@@ -49,8 +49,8 @@ main.main{padding-top:24px}
 .clubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} /* 1行に4つ（スマホは2つ） */
 .club{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;transition:.15s;min-width:0}
 .club:hover{background:var(--card2)}
-.club:hover strong{color:var(--logo-b)}
-.club .cv{--c:var(--draw);position:relative;width:100%;aspect-ratio:16/9;background:var(--c);overflow:hidden}
+.club:hover strong{color:var(--link)}
+.club .cv{--c:var(--card2);position:relative;width:100%;aspect-ratio:16/9;background:var(--c);overflow:hidden}
 .club .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .club .cv:not(.photo):after{content:"";position:absolute;right:-24px;top:-30px;width:110px;height:110px;border-radius:50%;border:16px solid var(--ink);opacity:.12}
 .club>.crest{position:relative;overflow:visible;border:3px solid var(--card);box-sizing:content-box;box-shadow:var(--shadow-card)}
@@ -58,17 +58,17 @@ main.main{padding-top:24px}
 .club>.crest.img{background:#fff;padding:6px;box-sizing:border-box;width:82px;height:82px}
 .club div{min-width:0;width:100%;padding:8px 12px 12px}
 .club strong{display:block;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.crest .bdg{position:absolute;right:-6px;bottom:-4px;min-width:22px;height:20px;padding:0 5px;border-radius:var(--r-pill);background:var(--logo-y);color:var(--navy);font:800 12px/20px var(--num);font-style:normal;letter-spacing:0;text-align:center;white-space:nowrap;box-shadow:0 0 0 2px var(--card)}
+.crest .bdg{position:absolute;right:-6px;bottom:-4px;min-width:22px;height:20px;padding:0 5px;border-radius:var(--r-pill);background:var(--logo-y);color:var(--on-y);font:800 12px/20px var(--num);font-style:normal;letter-spacing:0;text-align:center;white-space:nowrap;box-shadow:0 0 0 2px var(--card)}
 
 .docs a,.docs div{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:16px;border-top:1px solid var(--line);min-height:44px}
 .docs>:first-child{border-top:0}
 .docs a:hover{background:var(--card2)}
-.docs a:hover b{color:var(--logo-b)}
+.docs a:hover b{color:var(--link)}
 .docs .ic{width:40px;height:40px;border-radius:var(--r-sm);background:var(--card2);display:grid;place-items:center;font:800 12px/1 var(--num);letter-spacing:.04em;color:var(--muted)}
 .docs .ic.pdf{background:var(--red-bg);color:#fff}
 .docs b{font-size:15px;line-height:1.5}
 .docs small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6}
-.docs .go{color:var(--logo-b);font-size:14px;font-weight:700;white-space:nowrap}
+.docs .go{color:var(--link);font-size:14px;font-weight:700;white-space:nowrap}
 .ct{padding:24px;display:grid;gap:16px;box-shadow:var(--shadow-card),inset 4px 0 0 var(--logo-b)}
 .ct h3{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:900}
 .ct p{margin:0;font-size:16px;line-height:1.7;color:var(--muted)}
@@ -95,7 +95,7 @@ main.main{padding-top:24px}
 </style>
 </head>
 <body>
-<script src="./hdr.js?v=20261129"></script>
+<script src="./hdr.js?v=20261129b"></script>
 <script>hslChrome('./about.html')</script>
 <div class="demo" id="demo" hidden>プレビュー用のサンプルデータを表示しています（公開環境では公式データに自動で切り替わります）</div>
 <section class="phead"><div class="wrap">
@@ -155,12 +155,14 @@ function photoUrl(u,w){
 }
 const photoSet=(u,ws)=>/drive\.google\.com\/thumbnail/.test(photoUrl(u,ws[0]))?ws.map(w=>photoUrl(u,w)+' '+w+'w').join(', '):'';
 function cover(t){
-  const c=(crest(t).match(/--c:([^;"]+)/)||[])[1]||'var(--draw)',ph=photoUrl(t.teamPhoto,600),set=photoSet(t.teamPhoto,[400,600,900]);
+  const c0=(crest(t).match(/--c:([^;"]+)/)||[])[1],c=c0&&c0!=='var(--draw)'?c0:'var(--card2)',ph=photoUrl(t.teamPhoto,600),set=photoSet(t.teamPhoto,[400,600,900]);
   return ph?'<span class="cv photo" style="--c:'+c+'"><img src="'+esc(ph)+'"'+(set?' srcset="'+esc(set)+'" sizes="(max-width:680px) 50vw, 230px"':'')+' alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove(\'photo\');this.remove()"></span>':'<span class="cv" style="--c:'+c+'"></span>';
 }
 /* クラブのエンブレム：new/emblems/index.json（{"クラブ名":"ファイル名"}）。チーム紹介の「エンブレム」が空のときに使う */
 let EMB={};
-const embReady=fetch('./emblems/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{EMB=j&&typeof j==='object'?j:{}}).catch(()=>{});
+let TCOL={};  // 調べたチームカラー（team-colors.json）。チーム紹介のチームカラーが先
+const embReady=Promise.all([fetch('./emblems/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{EMB=j&&typeof j==='object'?j:{}}).catch(()=>{}),
+  fetch('./team-colors.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{TCOL=(j&&j.colors)||{}}).catch(()=>{})]);
 function embFor(...names){for(const n of names){const f=n&&EMB[String(n).trim()];if(f&&/^[^\/\\?#]+\.(png|jpe?g|webp|svg|gif)$/i.test(f))return './emblems/'+encodeURIComponent(f)}return ''}
 function crestFail(img){const s=img.parentNode;if(img.classList.contains('ed')){s.classList.remove('hasdark');img.remove();return}s.classList.remove('img','hasdark');s.querySelectorAll('img').forEach(x=>x.remove());s.insertBefore(document.createTextNode(s.dataset.ch),s.firstChild)}
 /* 案①：同じ見た目（同じエンブレム・同じ文字）のチームが並ぶときだけ、名前の違う部分を小さな札にして付ける */
@@ -194,7 +196,7 @@ function crestBase(t){
   const n=t.short||t.name||'';let h=0;for(const ch of String(t.id||n))h=(h*31+ch.charCodeAt(0))>>>0;
   let s=n.replace(/^(北海道|国立|私立)/,'').replace(/(クラブ|大)$/,'');if(![...s].length)s=n.replace(/クラブ$/,'大');
   const ch=[...s].slice(0,2).join('')||'?',two=[...ch].length>1;
-  const c=/^#[0-9a-f]{3,8}$/i.test(t.color||'')?t.color:PALETTE[h%PALETTE.length],u=emblemUrl(t.emblem)||embFor(t.univ,t.name,t.short);
+  const tc=t.color||TCOL[t.id]||TCOL[t.name]||'',c=/^#[0-9a-f]{3,8}$/i.test(tc)?tc:PALETTE[h%PALETTE.length],u=emblemUrl(t.emblem)||embFor(t.univ,t.name,t.short);
   if(u)return '<span class="crest img'+(two?' two':'')+'" style="--c:'+c+';color:'+crestInk(c)+'" data-ch="'+esc(ch)+'"><img src="'+esc(u)+'" alt="" loading="lazy" onerror="crestFail(this)"></span>';
   return '<span class="crest'+(two?' two':'')+'" style="--c:'+c+';color:'+crestInk(c)+'">'+esc(ch)+'</span>';
 }
