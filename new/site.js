@@ -9,17 +9,8 @@ const QS=new URLSearchParams(location.search);
    大会の切り替えの中身は、データを読んだあと各ページが switchHTML() で入れる */
 const GNAV=[['./','トップ'],['./results.html?tab=schedule','日程・結果'],['./results.html?tab=standings','順位表'],['./#calendar','カレンダー'],['./history.html','歴代成績'],['./news.html','お知らせ'],['./about.html','連盟について']];
 function chrome(cur){
-  document.body.insertAdjacentHTML('afterbegin',
-    '<header class="hd"><div class="wrap">'+
-      '<nav class="cswitch" aria-label="大会の切り替え"><div class="bar" id="cswitch" role="tablist"><span class="sk" style="width:240px;height:20px;margin:8px"></span></div></nav>'+
-      '<div class="hrow"><a class="brand" href="./"><span class="lg"><img src="./img/hsl-logo.svg" alt="" width="34" height="38"></span><span><b>北海道サッカーリーグ</b><small>HOKKAIDO SOCCER LEAGUE</small></span></a>'+
-      '<nav class="gnav" id="nav" aria-label="メニュー"><div class="bar">'+GNAV.map(([h,t])=>'<a href="'+h+'"'+(cur===h?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</div></nav>'+
-      '<button class="menubtn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="メニュー">☰</button></div>'+
-    '</div><div class="tri"></div></header>');
-  document.body.insertAdjacentHTML('beforeend',
-    '<footer class="ft"><div class="wrap in"><div><b>北海道サッカーリーグ</b><p>日程・結果・記録は、連盟の大会運営システムと公式記録から自動で反映しています。</p><p id="updated"></p></div>'+
-    '<nav aria-label="サイトの中のリンク">'+GNAV.map(([h,t])=>'<a href="'+h+'">'+t+'</a>').join('')+'<a href="./referees.html">審判の担当</a></nav></div></footer>');
-  $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))};
+  // ヘッダー・下のメニュー・検索・マイクラブ・フッターは全ページ共通（hdr.js）。トップは大会の切り替えをボタンにする
+  hslChrome(cur,{switch:'tabs'});
 }
 /* 大会の印の色（DESIGN.md 2.） */
 const KCOL={TOP:'var(--ink)',SD:'var(--logo-g)',DN:'var(--logo-g)',DT:'var(--logo-g)',BF:'var(--logo-b)',SC:'var(--logo-y)',CC:'var(--logo-y)',HC:'var(--logo-y)'};

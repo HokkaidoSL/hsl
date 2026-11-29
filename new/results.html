@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./hsl.css?v=20261021">
+<link rel="stylesheet" href="./hsl.css?v=20261129">
 <style>
 /* 大会記録のページだけの部品（色・影・角丸は hsl.css の変数だけ。DESIGN.md） */
 button{cursor:pointer}
@@ -340,7 +340,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<script src="./hdr.js?v=20261021"></script>
+<script src="./hdr.js?v=20261129"></script>
 <script>hslChrome(new URLSearchParams(location.search).get('tab')==='standings'?'./results.html?tab=standings':'./results.html?tab=schedule')</script>
 
 <div class="wrap lay">
@@ -601,7 +601,7 @@ function rStandings(){
     const fp=g.table.some(r=>r.fairPlay!=null),rate=g.table.some(r=>r.pointsRate!=null);
     return (g.group?'<div class="sh"><h2>'+esc(g.group)+'</h2></div>':'<div style="height:14px"></div>')+'<div class="card scroll"><table class="tbl">'+
       '<tr><th>順位</th><th class="l">チーム</th><th>勝点</th><th>試合</th><th>勝</th><th>分</th><th>負</th><th>得点</th><th>失点</th><th>得失点</th>'+(rate?'<th>勝点率</th>':'')+(fp?'<th>FP</th>':'')+'<th class="l">直近5試合</th></tr>'+
-      g.table.map(r=>{const z=(ZONES[zoneCode()]||(()=>''))(+r.rank,g.table.length,g.group||'');return '<tr'+(z?' data-z="'+z+'"':'')+'><td class="rk">'+r.rank+'</td><td class="l"><span class="tn">'+crest(r.team,'xs')+teamLink(r.team,r.team.short)+'</span></td><td class="pts">'+r.points+'</td><td>'+r.played+'</td><td>'+r.won+'</td><td>'+r.drawn+'</td><td>'+r.lost+'</td>'+
+      g.table.map(r=>{const z=(ZONES[zoneCode()]||(()=>''))(+r.rank,g.table.length,g.group||'');return '<tr'+(z?' data-z="'+z+'"':'')+(window.HSL&&r.team&&HSL.my.is(r.team.id)?' class="mine"':'')+'><td class="rk">'+r.rank+'</td><td class="l"><span class="tn">'+crest(r.team,'xs')+teamLink(r.team,r.team.short)+'</span></td><td class="pts">'+r.points+'</td><td>'+r.played+'</td><td>'+r.won+'</td><td>'+r.drawn+'</td><td>'+r.lost+'</td>'+
         '<td>'+r.goalsFor+'</td><td>'+r.goalsAgainst+'</td><td>'+(r.goalDiff>0?'+':'')+r.goalDiff+'</td>'+(rate?'<td>'+(r.pointsRate??'')+'</td>':'')+(fp?'<td>'+(r.fairPlay??'')+'</td>':'')+'<td class="l"><span class="form">'+formOf(r.team.id)+'</span></td></tr>'}).join('')+
       '</table></div>'+(g.table.some(r=>r.note)?'<p class="note">'+g.table.filter(r=>r.note).map(r=>esc(r.team.short+'：'+r.note)).join('　')+'</p>':'');
   }).join('')+((ZLABEL[zoneCode()]||[]).length?'<div class="zl">'+ZLABEL[zoneCode()].map(([k,t])=>'<span style="--zc:'+ZCOL[k]+'"><i></i>'+esc(t)+'</span>').join('')+'</div>':'')+'<p class="note">順位は勝点・得失点差・総得点・当該チーム同士の勝敗の順で決めます（大会要項による）。</p>';

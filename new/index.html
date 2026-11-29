@@ -21,90 +21,119 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="icon" href="./img/hsl-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./hsl.css?v=20261021">
+<link rel="stylesheet" href="./hsl.css?v=20261129">
 <style>
 /* トップページだけの部品（色・影・角丸は hsl.css の変数だけ） */
 
-/* いちばん上の大きな写真（試合ごとに1枚。左右をチームの色に分け、選手名鑑の写真を出す）。ヘッダーはこの上に重ねる */
-.home .hd{position:absolute;left:0;right:0;top:0}
-.home .hd .tri{display:none}
-.home .brand b,.home .brand small{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* ---------- いちばん上：注目の試合（左右をチームの色に分け、エンブレムを少し薄く。斜めの切れ目） ---------- */
 .hero{position:relative;background:var(--navy);overflow:hidden}
 .hero .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .hero .track::-webkit-scrollbar{display:none}
-.hs{position:relative;flex:0 0 100%;scroll-snap-align:start;height:clamp(540px,74svh,600px);overflow:hidden;color:#fff;isolation:isolate}
-.hs .half{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(rgba(8,18,29,.35),transparent 45%),var(--c);overflow:hidden;z-index:-2}
-.hs .half.l{left:0}.hs .half.r{right:0}
-.hs .big{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);width:min(80%,220px);aspect-ratio:1;display:grid;place-items:center;opacity:.45}
-/* 下を暗くして、ボタンと次の欄につなげる */
-.hs:after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(8,18,29,.92));z-index:-1;pointer-events:none}
-.hs .big img{width:100%;height:100%;object-fit:contain}
-.hs .half.inv .big{opacity:.18}
-.hs .half.inv .big img{filter:brightness(0) invert(1)}
-.hs .half.ring .big img{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(255,255,255,.25))}  /* 暗いエンブレムが暗い色の上で見えないときは白く */
-.hs .big.txt{color:#fff;font-size:min(14vw,120px);font-weight:900}
-.hs .in{max-width:1200px;margin:0 auto;padding:148px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px 16px}
-.hs .mid{grid-column:1/-1;grid-row:1}
-.hs .in>.tm{grid-row:2;margin-top:4px}
-.hs .tm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-weight:900;font-size:18px;align-self:center;line-height:1.3;color:#fff;text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.5);min-width:0}
-.hs .mid{text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.hs .comp{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.hs{position:relative;flex:0 0 100%;scroll-snap-align:start;overflow:hidden;color:#fff;isolation:isolate;padding:28px 0 64px}
+.hs .half{position:absolute;top:0;bottom:0;width:calc(50% + 28px);background:linear-gradient(rgba(8,18,29,.25),rgba(8,18,29,0) 40%),var(--c);z-index:-2}
+.hs .half.l{left:0;clip-path:polygon(0 0,100% 0,calc(100% - 56px) 100%,0 100%)}
+.hs .half.r{right:0;clip-path:polygon(56px 0,100% 0,100% 100%,0 100%)}
+.hs:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(8,18,29,.9));z-index:-1;pointer-events:none}
+.hs .in{max-width:1000px;margin:0 auto;padding:0 16px;text-align:center}
+.hs .meta{display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.hs .comp{display:inline-flex;align-items:center;gap:6px;background:rgba(8,18,29,.45);border-radius:var(--r-pill);padding:4px 12px}
 .hs .comp i{width:8px;height:8px;border-radius:50%;background:var(--k)}
-.hs .day{font:800 72px/1 var(--num);letter-spacing:.01em;margin-top:8px;white-space:nowrap}
-.hs .day small{font-size:28px;margin-left:4px}
-.hs .sc{font:800 72px/1 var(--num);letter-spacing:.04em;margin-top:8px;white-space:nowrap}
-.hs .ko{font:800 30px/1.1 var(--num);margin-top:6px}
-.hs .vn{font-size:13px;font-weight:700;margin-top:8px;max-width:22em;margin-inline:auto}
-.hs .st{margin-top:10px}
-.hs .below{grid-column:1/-1;grid-row:3;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.hs .rd{font-size:13px;font-weight:700;margin-top:2px}
-.hs .st .badge{background:none;color:#fff;padding:0;font-size:13px;font-weight:700}
-.hs .cta{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;
-  font-weight:900;font-size:16px;padding:14px 28px;border-radius:var(--r-pill);box-shadow:var(--shadow-pop);text-decoration:none;white-space:nowrap}
-.hs .cta:after{content:"»";font-size:20px;line-height:1}
-.hero .dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:2}
+.hs .stt{color:#fff}
+.hs .stt.live{background:var(--red-bg);border-radius:var(--r-pill);padding:2px 10px}
+.hs .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:20px}
+.hs .tm{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;min-width:0}
+.hs .tm .em{width:clamp(88px,22vw,184px);aspect-ratio:1;display:grid;place-items:center;opacity:.6;transition:opacity .2s,transform .2s}
+.hs .tm:hover .em{opacity:.8;transform:translateY(-2px)}
+.hs .tm .em img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.25))}
+.hs .tm .em.txt{font-size:clamp(28px,7vw,56px);font-weight:900;border-radius:50%;background:rgba(255,255,255,.12)}
+.hs .tm.inv .em img{filter:brightness(0) invert(1)}
+.hs .tm b{font-size:clamp(14px,2.2vw,22px);font-weight:900;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.5);overflow-wrap:anywhere}
+.hs .mid{min-width:0;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.hs .sc{font:800 clamp(52px,9vw,104px)/1 var(--num);letter-spacing:.02em;white-space:nowrap}
+.hs .pk{font:700 18px/1.2 var(--num);margin-top:4px}
+.hs .day{font:800 clamp(44px,8vw,88px)/1 var(--num);white-space:nowrap}
+.hs .day small{font-size:.38em;margin-left:4px}
+.hs .ko{font:800 clamp(22px,3vw,32px)/1.1 var(--num);margin-top:6px}
+.hs .dt{font-size:14px;font-weight:700;margin-top:8px}
+.hs .vn{font-size:13px;font-weight:700;margin-top:18px;opacity:.9}
+.hs .vn:before{content:"📍 "}
+.hs .cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;color:#111;font-weight:900;font-size:15px;padding:12px 26px;border-radius:var(--r-pill);box-shadow:var(--shadow-pop);white-space:nowrap}
+.hs .cta:after{content:"»";font-size:18px;line-height:1}
+.hs .cta:hover{background:var(--logo-y)}
+.hero .dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:2}
 .hero .dots button{width:10px;height:10px;padding:0;border:0;border-radius:var(--r-pill);background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
-.hero .dots button[aria-current=true]{width:48px;background:#fff}
-@media(min-width:901px){
-  .hs .in{padding-top:140px;gap:4px 24px}
-  .hs .cta{bottom:44px}
-  .hs .tm{font-size:24px}
-  .hs .in{max-width:760px}
-  .hs .big{width:min(80%,440px);top:56%}
-  .hs .day,.hs .sc{font-size:88px}.hs .day small{font-size:32px}.hs .ko{font-size:34px}
-}
-@media(max-width:600px){
-  .hs{height:460px}
-  .hero .dots{bottom:12px}
-  .hs .in{padding-top:128px;gap:2px 12px}
-  .hs .big{top:48%;width:min(80%,170px)}
-  .hs .st{margin-top:4px}
-  .hs .vn{margin-top:4px}
-  .hs .tm{font-size:14px;gap:8px}
-  .hs .day,.hs .sc{font-size:52px}.hs .day small{font-size:22px}.hs .ko{font-size:24px}
-  .hs .vn{font-size:12px}
-  .hs .cta{font-size:15px;padding:12px 24px;bottom:34px}
-}
+.hero .dots button[aria-current=true]{width:40px;background:#fff}
+.hero .arw{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(8,18,29,.45);color:#fff;font-size:24px;cursor:pointer;display:none}
+.hero .arw:hover{background:rgba(8,18,29,.75)}
+.hero .arw.p{left:16px}.hero .arw.n{right:16px}
+@media(min-width:961px){.hero .arw{display:grid;place-items:center}.hs{padding:40px 0 72px}}
+@media(max-width:600px){.hs .half{width:calc(50% + 16px)}.hs .half.l{clip-path:polygon(0 0,100% 0,calc(100% - 32px) 100%,0 100%)}.hs .half.r{clip-path:polygon(32px 0,100% 0,100% 100%,0 100%)}.hs .vs{gap:6px;margin-top:16px}.hs .meta{font-size:13px}}
 
-/* 試合カード（横に並べる） */
-.mhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.rnav{display:flex;align-items:center;gap:12px;font-weight:900}
-.rnav span{min-width:96px;text-align:center}
+/* ---------- 2列の並び（パソコン）：左に試合・順位・カレンダー、右にお知らせ・大会 ---------- */
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+@media(min-width:1080px){.cols{grid-template-columns:minmax(0,1fr) 360px}.side{padding-top:0}}
+.side .sec:first-child{margin-top:48px}
+@media(max-width:1079px){.side .sec:first-child{margin-top:48px}}
+@media(max-width:600px){.side .sec:first-child{margin-top:32px}}
+
+/* ---------- マイクラブ ---------- */
+.my{margin-top:24px}
+.myc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 20px;align-items:center;padding:18px 20px;position:relative;overflow:hidden}
+.myc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc,var(--logo-y))}
+.myc .who{display:flex;align-items:center;gap:14px;min-width:0}
+.myc .who .crest{width:56px;height:56px;padding:5px}
+.myc .who small{display:flex;align-items:center;gap:4px;font:700 12px/1 var(--num);letter-spacing:.12em;color:var(--logo-y)}
+.myc .who b{display:block;font-size:20px;font-weight:900;line-height:1.3;margin-top:4px}
+.myc .who span.sub{display:block;font-size:13px;color:var(--muted)}
+.myc .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.myc .fact{min-width:0}
+.myc .fact small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.myc .fact b{display:block;font:800 26px/1.1 var(--num)}
+.myc .fact .form{display:flex;gap:3px;margin-top:4px}
+.myc .nx{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.myc .nx a{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--r-sm);background:var(--card2);min-width:0}
+.myc .nx a:hover{background:var(--line)}
+.myc .nx small{font-size:12px;color:var(--muted);font-weight:700}
+.myc .nx .ln{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.myc .nx .ln span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.myc .nx .sc{font:800 20px/1 var(--num);margin-left:auto;flex:none}
+.myc .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.myc.empty{grid-template-columns:auto minmax(0,1fr) auto}
+.myc.empty .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(246,225,79,.14);color:var(--logo-y)}
+.myc.empty p{margin:0;font-size:14px;color:var(--muted)}
+.myc.empty p b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:820px){
+  .myc{grid-template-columns:minmax(0,1fr)}
+  .myc .acts{justify-content:flex-start}
+  .myc.empty{grid-template-columns:auto minmax(0,1fr)}
+  .myc.empty .btn{grid-column:1/-1}
+}
+@media(max-width:600px){.myc .nx{grid-template-columns:minmax(0,1fr)}.myc{padding:16px 16px 16px 20px}.myc .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.myc .fact.f{grid-column:1/-1}}
+
+/* ---------- 試合（節ごと。スマホは横にずらす、パソコンはならべる） ---------- */
+.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mhead .sech{margin:0;display:flex;align-items:flex-end;gap:12px}
+.rnav{display:flex;align-items:center;gap:10px;font-weight:900}
+.rnav span{min-width:84px;text-align:center}
+.rnav .btn.round{width:40px;min-height:40px;border-width:1px;border-color:var(--line)}
 .season select{appearance:none;border:0;border-radius:var(--r-pill);background:var(--card2);color:var(--ink);font-size:14px;font-weight:700;min-height:40px;padding:0 32px 0 16px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .season span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mrow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}
-.mc{flex:0 0 240px;width:240px;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}
-.mc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px 4px;font-size:12px;color:var(--muted);min-height:36px}
-.mc .row{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:15px;font-weight:700}
+.mrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+@media(max-width:760px){.mrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px}.mrow::-webkit-scrollbar{display:none}.mc{flex:0 0 240px}}
+.mc{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;position:relative}
+.mc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 6px;font-size:12px;color:var(--muted);font-weight:700}
+.mc .row{display:flex;align-items:center;gap:10px;padding:6px 14px;font-size:15px;font-weight:700}
 .mc .row>span:not(.crest){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mc .row b{font:700 22px/1 var(--num)}
-.mc .venue{padding:2px 12px 10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mc .go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;background:var(--card2);border-radius:0 0 var(--r-card) var(--r-card);font-size:13px;font-weight:700}
+.mc .row b{font:800 24px/1 var(--num)}
+.mc .row.win b{color:var(--logo-y)}
+.mc .venue{padding:4px 14px 12px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--logo-b)}
 .mc .go:after{content:" »";margin-left:4px}
-.mc .go:hover{color:var(--logo-b)}
+.mc .go:hover{background:var(--card2);border-radius:0 0 var(--r-card) var(--r-card)}
+.mc.live{box-shadow:var(--shadow-card),inset 0 0 0 2px var(--red-bg)}
 
-/* 順位 */
-.stand .tbl td.rk{font-family:var(--num);font-size:16px;font-weight:700;text-align:center;width:44px}
+/* ---------- 順位 ---------- */
+.stand .tbl td.rk{font-family:var(--num);font-size:17px;font-weight:800;text-align:center;width:44px}
 .stand .tbl th:first-child{text-align:center}
 .stand .cups{display:grid;gap:8px}
 .stand .cup{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
@@ -113,16 +142,16 @@
 .stand .cup .s{margin-left:auto;font:700 18px/1 var(--num);color:var(--muted)}
 @media(max-width:600px){.stand .hide-sp{display:none}}
 
-/* カレンダー */
-.cal{padding:12px}
+/* ---------- カレンダー ---------- */
+.cal{padding:14px}
 .months{margin-bottom:8px}
 .days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}
 .days::-webkit-scrollbar{display:none}
-.day{flex:none;width:56px;min-height:72px;border:0;border-radius:var(--r-sm);background:var(--card2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:6px 0}
+.day{flex:none;width:56px;min-height:72px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:6px 0}
 .day small{font-size:12px;color:var(--muted);line-height:1.2}
 .day b{font:800 22px/1 var(--num)}
 .day.sun small:last-of-type{color:var(--red)}.day.sat small:last-of-type{color:var(--logo-b)}
-.day[aria-selected=true]{background:var(--ink);color:var(--navy)}
+.day[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--navy)}
 .day[aria-selected=true] small{color:var(--navy)}
 .day.today{box-shadow:inset 0 0 0 2px var(--logo-y)}
 .day .dots{display:flex;gap:3px;height:6px}
@@ -137,6 +166,7 @@
 .dl .gh a{margin-left:auto;color:var(--logo-b);font-size:13px;font-weight:700}
 .dl .gh a:after{content:" »"}
 .dl .m{display:grid;grid-template-columns:52px 1fr auto 1fr;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid var(--line);font-size:14px}
+.dl .m:hover{background:rgba(255,255,255,.03)}
 .dl .m .ko{font:700 15px/1 var(--num);color:var(--muted)}
 .dl .m .t{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700}
 .dl .m .t>span:not(.crest){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -148,86 +178,87 @@
 .dl .m .v{grid-column:2/-1;font-size:12px;color:var(--muted);margin-top:-4px}
 @media(max-width:600px){.dl .m{grid-template-columns:1fr auto 1fr}.dl .m .ko{grid-column:1/-1}.dl .m .v{grid-column:1/-1}}
 
-/* お知らせ */
-.news a{display:flex;gap:12px;align-items:baseline;padding:14px 16px;border-top:1px solid var(--line);font-size:15px}
+/* ---------- お知らせ ---------- */
+.news a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-top:1px solid var(--line);font-size:15px;font-weight:500}
 .news a:first-child{border-top:0}
-.news time{flex:none;font:700 14px/1 var(--num);color:var(--muted);width:72px}
+.news time{font:700 13px/1 var(--num);color:var(--muted);letter-spacing:.04em}
 .news a:hover span{color:var(--logo-b)}
 
-/* リーグのつながり */
-.pyr{display:grid;gap:4px;max-width:720px;margin:0 auto}
-.pyr .lvl{display:grid;gap:8px}
-.pyr .l3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:600px){.pyr .l3{grid-template-columns:minmax(0,1fr)}}
-.pyr .box{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px 16px;border-left:4px solid var(--k);color:var(--ink);text-decoration:none}
-.pyr .box:hover{background:var(--card2)}
-.pyr .box .nm{flex:1;min-width:0}
-.pyr .box b{font-weight:900;margin-right:8px}
+/* ---------- 大会（つながりと一覧） ---------- */
+.pyr{display:grid;gap:4px}
+.pyr .lvl{display:grid;gap:6px}
+.pyr .box{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-left:4px solid var(--k);color:var(--ink)}
+.pyr .box b{font-weight:900;margin-right:6px}
 .pyr .box small{font-size:12px;color:var(--muted)}
 .pyr .box .ld{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;min-width:0}
 .pyr .box .ld span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pyr .box .ld em{font-style:normal;font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap}
-.pyr .arrow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+.pyr .arrow{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0;text-align:center}
 .pyr .arrow .u:before{content:"▲ ";color:var(--logo-g)}
 .pyr .arrow .d:before{content:"▼ ";color:var(--red)}
-
-/* 大会の一覧 */
-.comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.comps a{display:flex;flex-direction:column;gap:6px;padding:14px 16px;min-height:96px;position:relative}
-.comps a:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 2px 2px 0;background:var(--k)}
-.comps .kd{font-size:12px;color:var(--muted);font-weight:700}
-.comps b{font-size:16px;line-height:1.4}
-.comps .st{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.comps .st strong{color:var(--ink)}
-
+.clist{display:grid;gap:0;padding:4px 0}
+.clist a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.clist a:first-child{border-top:0}
+.clist a:hover{background:var(--card2)}
+.clist i{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--k)}
+.clist b{font-size:15px;font-weight:700}
+.clist .st{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.clist .st strong{color:var(--ink)}
 </style>
 </head>
 <body class="home">
-<section class="hero" id="hero" aria-roledescription="カルーセル" aria-label="注目の試合と写真"><div class="track" id="htrack"><div class="hs" style="background:var(--card)"></div></div><div class="dots" id="hdots"></div></section>
-<main class="wrap">
+<section class="hero" id="hero" aria-roledescription="カルーセル" aria-label="注目の試合"><div class="track" id="htrack"><div class="hs"><div class="in"><span class="sk" style="height:200px"></span></div></div></div>
+  <button class="arw p" id="hPrev" aria-label="前の試合">‹</button><button class="arw n" id="hNext" aria-label="次の試合">›</button><div class="dots" id="hdots"></div></section>
+<main class="wrap" id="main">
   <h1 class="sr">北海道サッカーリーグ 公式サイト</h1>
+  <section class="my" id="myclub" aria-label="マイクラブ"></section>
+  <div class="cols">
+    <div class="colm">
+      <section class="sec" id="matches" aria-labelledby="mTitle">
+        <div class="mhead">
+          <div class="sech"><h2 id="mTitle"><small>MATCHES</small>試合</h2></div>
+          <div class="rnav"><button class="btn round" id="prevR" aria-label="前の節">‹</button><span id="rLabel">–</span><button class="btn round" id="nextR" aria-label="次の節">›</button></div>
+        </div>
+        <div class="mrow" id="mrow"><span class="sk" style="width:100%"></span></div>
+      </section>
 
-  <section class="sec" id="matches" aria-labelledby="mTitle">
-    <div class="mhead">
-      <div class="sech" style="margin:0"><h2 id="mTitle"><small>MATCHES</small>試合</h2></div>
-      <div class="rnav"><button class="btn round" id="prevR" aria-label="前の節">‹</button><span id="rLabel">–</span><button class="btn round" id="nextR" aria-label="次の節">›</button></div>
+      <section class="sec stand" id="standings" aria-labelledby="sTitle">
+        <div class="sech"><h2 id="sTitle"><small>STANDINGS</small>順位</h2><a class="more" id="sMore" href="./results.html?tab=standings">全順位</a></div>
+        <div id="sBody"><div class="card"><span class="sk"></span></div></div>
+      </section>
+
+      <section class="sec" id="calendar" aria-labelledby="cTitle">
+        <div class="sech"><h2 id="cTitle"><small>CALENDAR</small>試合カレンダー</h2></div>
+        <div class="card cal">
+          <div class="pills months" id="months" role="tablist" aria-label="月"></div>
+          <div class="days" id="days" role="tablist" aria-label="日"></div>
+          <div class="legend"><span class="k-TOP"><i></i>北海道リーグ</span><span class="k-BLK"><i></i>ブロックリーグ</span><span class="k-BF"><i></i>決勝大会</span><span class="k-CUP"><i></i>カップ戦・全国予選</span></div>
+          <div class="dl" id="dayList"></div>
+        </div>
+      </section>
     </div>
-    <div class="mrow" id="mrow"><span class="sk" style="width:100%"></span></div>
-  </section>
 
-  <section class="sec stand" id="standings" aria-labelledby="sTitle">
-    <div class="sech"><h2 id="sTitle"><small>STANDINGS</small>順位</h2><a class="more" id="sMore" href="./results.html?tab=standings">全順位</a></div>
-    <div id="sBody"><div class="card"><span class="sk"></span></div></div>
-  </section>
+    <aside class="side">
+      <section class="sec" id="news" aria-labelledby="nTitle">
+        <div class="sech"><h2 id="nTitle"><small>NEWS</small>お知らせ</h2><a class="more" href="./news.html">一覧</a></div>
+        <div class="card news" id="newsList"><span class="sk"></span></div>
+      </section>
 
-  <section class="sec" id="calendar" aria-labelledby="cTitle">
-    <div class="sech"><h2 id="cTitle"><small>CALENDAR</small>試合カレンダー</h2></div>
-    <div class="card cal">
-      <div class="pills months" id="months" role="tablist" aria-label="月"></div>
-      <div class="days" id="days" role="tablist" aria-label="日"></div>
-      <div class="legend"><span class="k-TOP"><i></i>北海道リーグ</span><span class="k-BLK"><i></i>ブロックリーグ</span><span class="k-BF"><i></i>決勝大会</span><span class="k-CUP"><i></i>カップ戦・全国予選</span></div>
-      <div class="dl" id="dayList"></div>
-    </div>
-  </section>
+      <section class="sec" aria-labelledby="aTitle">
+        <div class="sech"><h2 id="aTitle"><small>COMPETITIONS</small>大会</h2><a class="more" href="./history.html">歴代成績</a></div>
+        <div class="card clist" id="comps"></div>
+      </section>
 
-  <section class="sec" id="news" aria-labelledby="nTitle">
-    <div class="sech"><h2 id="nTitle"><small>NEWS</small>お知らせ</h2><a class="more" href="./news.html">お知らせの一覧</a></div>
-    <div class="card news" id="newsList"><span class="sk"></span></div>
-  </section>
-
-  <section class="sec" aria-labelledby="pTitle">
-    <div class="sech"><h2 id="pTitle"><small>LEAGUE PYRAMID</small>リーグのつながり</h2><a class="more" href="./results.html">大会記録</a></div>
-    <div class="pyr" id="pyr"></div>
-  </section>
-
-  <section class="sec" aria-labelledby="aTitle">
-    <div class="sech"><h2 id="aTitle"><small>COMPETITIONS</small>大会の一覧</h2><a class="more" href="./history.html">歴代成績</a></div>
-    <div class="comps" id="comps"></div>
-  </section>
-
+      <section class="sec" aria-labelledby="pTitle">
+        <div class="sech"><h2 id="pTitle"><small>LEAGUE PYRAMID</small>リーグのつながり</h2></div>
+        <div class="pyr" id="pyr"></div>
+      </section>
+    </aside>
+  </div>
 </main>
 <script src="./season.js?v=20261012c"></script>
-<script src="./site.js?v=20261022b"></script>
+<script src="./hdr.js?v=20261129"></script>
+<script src="./site.js?v=20261129"></script>
 <script src="./live.js?v=20261020"></script>
 <script>
 chrome('./');
@@ -289,10 +320,9 @@ function paintHalves(){
   document.querySelectorAll('#htrack .half[data-img]').forEach(h=>emblemInfo(h.dataset.img).then(o=>{
     if(h.dataset.need&&o.color){const v=deepen(o.color);if(v)h.style.setProperty('--c',v)}
     const m=getComputedStyle(h).backgroundColor.match(/\d+/g)||[],bg=m.length>=3?(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255:0.5;
-    // 暗いエンブレムが暗い色の上にのるとき：白い絵がほとんどない（BTOP など）→ 白くする。白い絵がある（sabas・コパンなど）→ ほかと同じ薄さで、ふちを明るく
-    const dark=o.lum!=null&&o.lum<0.3&&bg<0.3;
-    h.classList.toggle('inv',dark&&o.light<0.03);
-    h.classList.toggle('ring',dark&&o.light>=0.03);
+    // 暗いエンブレムが暗い色の上にのるとき、白い絵がほとんどない（BTOP など）ものは白くする
+    const tm=h.parentNode.querySelector('.tm.'+(h.classList.contains('l')?'l':'r'));
+    if(tm)tm.classList.toggle('inv',o.lum!=null&&o.lum<0.3&&bg<0.3&&o.light<0.03);
   }));
 }
 function heroMatches(c){
@@ -302,30 +332,31 @@ function heroMatches(c){
   return [m0].concat(same).slice(0,4);
 }
 function heroSlide(m0){
-  const m=withLive(m0),f=done(m),lv=m._live,lose=lostSide(m0),dt=/^(\d{4})-(\d{2})-(\d{2})$/.exec(m.date||'');
+  const m=withLive(m0),f=done(m),lv=m._live,dt=/^(\d{4})-(\d{2})-(\d{2})$/.exec(m.date||'');
   const side=(t,k)=>{
-    const e=emblemOf(t),own=deepen(teamColorOf(t)),nm=[...(t.short||t.name||'')].slice(0,2).join(''),lz=lose===(k==='l'?'home':'away')?' lose':'';
+    const e=emblemOf(t),own=deepen(teamColorOf(t)),nm=[...(t.short||t.name||'')].slice(0,2).join('');
     return {
-      half:'<div class="half '+k+lz+'" style="--c:'+(own||(k==='l'?'#1d3350':'#2a4262'))+'"'+(e?' data-img="'+esc(e)+'"'+(own?'':' data-need="1"'):'')+'>'+
-        '<a class="big'+(e?'':' txt')+'" href="'+teamUrl(t)+'" aria-label="'+esc(t.name)+'">'+(e?'<img src="'+esc(e)+'" alt="" onerror="this.parentNode.classList.add(\'txt\');this.parentNode.textContent=\''+esc(nm)+'\'">':esc(nm))+'</a></div>',
-      tm:'<a class="tm'+lz+'" href="'+teamUrl(t)+'"><span>'+esc(t.name)+'</span></a>'
+      half:'<div class="half '+k+'" style="--c:'+(own||(k==='l'?'#1d3350':'#2a4262'))+'"'+(e?' data-img="'+esc(e)+'"'+(own?'':' data-need="1"'):'')+'></div>',
+      tm:'<a class="tm '+k+'" href="'+teamUrl(t)+'">'+(e?'<span class="em"><img src="'+esc(e)+'" alt="" onerror="this.parentNode.classList.add(\'txt\');this.parentNode.textContent=\''+esc(nm)+'\'"></span>':'<span class="em txt">'+esc(nm)+'</span>')+'<b>'+esc(t.name)+'</b></a>'
     };
   };
   const H=side(m.home,'l'),A=side(m.away,'r');
-  const st=lv?'<span class="badge live">'+esc(HSL_LIVE.label(lv))+'</span>':f?'<span class="badge done">試合終了</span>':m.date===today?'<span class="badge new">今日の試合</span>':'';
-  const mid=(f||lv?'<div class="sc">'+esc(m.score.home)+' - '+esc(m.score.away)+'</div>'+(m.score.pk?'<div class="ko">PK '+esc(m.score.pk.home)+' - '+esc(m.score.pk.away)+'</div>':'')+
-      '<div class="vn">'+esc(dt?(+dt[2])+'/'+(+dt[3])+'（'+wd(m.date)+'）':'')+'</div>':
-    '<div class="day">'+(dt?(+dt[2])+'.'+(+dt[3])+'<small>'+wd(m.date)+'</small>':'日程未定')+'</div>'+(m.kickoff?'<div class="ko">'+esc(m.kickoff)+' KO</div>':''));
+  const st=lv?'<span class="stt live">'+esc(HSL_LIVE.label(lv))+'</span>':f?'<span class="stt">試合終了</span>':m.date===today?'<span class="stt">今日の試合</span>':'';
+  const mid=f||lv?'<div class="sc">'+esc(m.score.home)+' - '+esc(m.score.away)+'</div>'+(m.score.pk?'<div class="pk">PK '+esc(m.score.pk.home)+' - '+esc(m.score.pk.away)+'</div>':'')+
+      '<div class="dt">'+esc(dt?(+dt[2])+'/'+(+dt[3])+'（'+wd(m.date)+'）':'')+'</div>':
+    '<div class="day">'+(dt?(+dt[2])+'.'+(+dt[3])+'<small>'+wd(m.date)+'</small>':'日程未定')+'</div>'+(m.kickoff?'<div class="ko">'+esc(m.kickoff)+' KO</div>':'');
   return '<article class="hs" role="group" aria-roledescription="スライド" aria-label="'+esc(m.home.short+' 対 '+m.away.short)+'">'+H.half+A.half+
-    '<div class="in">'+H.tm+'<div class="mid"><span class="comp" style="--k:'+(KCOL[CUR.code]||'#fff')+'"><i></i>'+esc(CUR.short)+'</span><div class="rd">'+esc(m.round||'')+'</div>'+mid+'</div>'+A.tm+
-      '<div class="below">'+(m.venue?'<div class="vn">'+esc(m.venue)+'</div>':'')+(st?'<div class="st">'+st+'</div>':'')+'</div></div>'+
-    '<a class="cta" href="'+matchUrl(CUR.id,m)+'">'+(f||lv?'試合の詳細はこちら':'試合情報はこちら')+'</a></article>';
+    '<div class="in"><div class="meta"><span class="comp" style="--k:'+(KCOL[CUR.code]||'#fff')+'"><i></i>'+esc(CUR.short)+'</span>'+(m.round?'<span>'+esc(m.round)+'</span>':'')+st+'</div>'+
+    '<div class="vs">'+H.tm+'<div class="mid">'+mid+'</div>'+A.tm+'</div>'+
+    (m.venue?'<div class="vn">'+esc(m.venue)+'</div>':'')+
+    '<a class="cta" href="'+matchUrl(CUR.id,m)+'">'+(f||lv?'試合の詳細':'試合情報')+'</a></div></article>';
 }
 function renderFeat(){
   const ms=CUR?heroMatches(CUR):[];
   const html=ms.map(heroSlide);
-  $('htrack').innerHTML=html.length?html.join(''):'<article class="hs" style="background:var(--card)"><div class="in"><span></span><p class="mid">この大会の試合はまだありません。</p></div></article>';
+  $('htrack').innerHTML=html.length?html.join(''):'<article class="hs"><div class="in"><p class="meta">この大会の試合はまだありません。</p></div></article>';
   heroDotsBuild();heroGo(HI,false);paintHalves();
+  $('hPrev').hidden=$('hNext').hidden=html.length<2;
 }
 function heroDotsBuild(){
   const n=$('htrack').children.length;
@@ -342,6 +373,7 @@ let HOLD=0;
 const heroHold=()=>{HOLD=Date.now()+15000};
 $('htrack').addEventListener('scroll',()=>{const tr=$('htrack'),i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==HI){HI=i;[...$('hdots').children].forEach((b,j)=>b.setAttribute('aria-current',String(j===HI)))}},{passive:true});
 ['pointerdown','touchstart','wheel'].forEach(ev=>$('htrack').addEventListener(ev,heroHold,{passive:true}));
+$('hPrev').onclick=()=>{heroHold();heroGo(HI-1)};$('hNext').onclick=()=>{heroHold();heroGo(HI+1)};
 addEventListener('resize',()=>heroGo(HI,false));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(Date.now()>HOLD&&!document.hidden&&$('htrack').children.length>1)heroGo(HI+1)},7000);
 
@@ -354,8 +386,9 @@ function buildRounds(c){
 function card(m0){
   const m=withLive(m0),f=done(m),lv=m._live,lose=lostSide(m0);
   const st=lv?'<span class="badge live">'+esc(HSL_LIVE.label(lv))+'</span>':f?'<span class="badge done">試合終了</span>':'<span class="badge">'+esc(m.kickoff?m.kickoff+' KO':'時間未定')+'</span>';
-  const row=(t,side)=>'<div class="row'+(lose===side?' lose':'')+'">'+crest(t,'sm')+'<span>'+esc(t.short||t.name)+'</span><b>'+(f?esc(m.score[side])+(m.score.pk?'<small style="font-size:13px"> ('+esc(m.score.pk[side])+')</small>':''):'')+'</b></div>';
-  return '<article class="card mc"><div class="top"><span>'+esc(md(m.date)+'（'+wd(m.date)+'）')+'</span>'+st+'</div>'+row(m.home,'home')+row(m.away,'away')+
+  const row=(t,side)=>'<div class="row'+(f&&m.winner===t.id?' win':'')+'">'+crest(t,'sm')+'<span>'+esc(t.short||t.name)+'</span><b>'+(f?esc(m.score[side])+(m.score.pk?'<small style="font-size:13px"> ('+esc(m.score.pk[side])+')</small>':''):'')+'</b></div>';
+  const mine=window.HSL&&(HSL.my.is(m.home.id)||HSL.my.is(m.away.id));
+  return '<article class="card mc'+(mine?' mine':'')+(lv?' live':'')+'"><div class="top"><span>'+esc(md(m.date)+'（'+wd(m.date)+'）')+'</span>'+st+'</div>'+row(m.home,'home')+row(m.away,'away')+
     '<div class="venue">'+esc(m.venue||'会場未定')+'</div><a class="go" href="'+matchUrl(CUR.id,m)+'">'+(f||lv?'試合の詳細':'試合の情報')+'</a></article>';
 }
 function renderMatches(){
@@ -374,7 +407,7 @@ function standTable(c,rows,full){
   const z=ZONE[c.code]||(()=>''),n=rows.length;
   return '<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>順位</th><th class="l">クラブ</th><th>勝点</th><th>試合</th>'+
     (full?'<th class="hide-sp">勝</th><th class="hide-sp">分</th><th class="hide-sp">負</th><th class="hide-sp">得点</th><th class="hide-sp">失点</th>':'')+'<th>得失</th>'+'</tr></thead><tbody>'+
-    rows.map(r=>{const k=z(r.rank,n);return '<tr'+(k?' data-z="'+k+'"':'')+'><td class="rk">'+r.rank+'</td><td class="l"><a class="tn" href="'+teamUrl(r.team)+'">'+crest(r.team,'xs')+'<span>'+esc(r.team.short)+'</span></a></td><td class="pt">'+r.points+'</td><td class="n">'+r.played+'</td>'+
+    rows.map(r=>{const k=z(r.rank,n);return '<tr'+(k?' data-z="'+k+'"':'')+(window.HSL&&HSL.my.is(r.team.id)?' class="mine"':'')+'><td class="rk">'+r.rank+'</td><td class="l"><a class="tn" href="'+teamUrl(r.team)+'">'+crest(r.team,'xs')+'<span>'+esc(r.team.short)+'</span></a></td><td class="pt">'+r.points+'</td><td class="n">'+r.played+'</td>'+
       (full?'<td class="n hide-sp">'+r.won+'</td><td class="n hide-sp">'+r.drawn+'</td><td class="n hide-sp">'+r.lost+'</td><td class="n hide-sp">'+r.goalsFor+'</td><td class="n hide-sp">'+r.goalsAgainst+'</td>':'')+
       '<td class="n">'+(r.goalDiff>0?'+':'')+r.goalDiff+'</td>'+'</tr>'}).join('')+'</tbody></table></div>';
 }
@@ -444,8 +477,33 @@ function renderPyramid(){
 function renderComps(){
   $('comps').innerHTML=C.map(c=>{const w=winners(c),ms=c.data.matches||[],dn=ms.filter(done).length;
     const st=w.list.length?'<strong>'+esc(w.label)+'</strong>'+w.list.map(t=>crest(t,'xs')+esc(t.short||t.name)).join('　'):(ms.length?dn+' / '+ms.length+'試合 終了':'日程はまだです');
-    return '<a class="card" href="'+compUrl(c.id,'')+'" style="--k:'+(KCOL[c.code]||'var(--ink)')+'"><span class="kd">'+esc(KIND[c.code]||'')+'</span><b>'+esc(c.short)+'</b><span class="st">'+st+'</span></a>'}).join('');
+    return '<a href="'+compUrl(c.id,'')+'" style="--k:'+(KCOL[c.code]||'var(--ink)')+'"><i></i><b>'+esc(c.short)+'</b><span class="st">'+st+'</span></a>'}).join('');
 }
+
+/* ---------- マイクラブ（hdr.js の HSL.my。この端末に保存したクラブ） ---------- */
+const STAR='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M12 4l2.5 5.2 5.5.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.5-.8z"/></svg>';
+function renderMy(){
+  const el=$('myclub'),m=window.HSL&&HSL.my.get();
+  if(!m){el.innerHTML='<div class="card myc empty"><span class="ic">'+STAR+'</span><p><b>マイクラブを登録しませんか</b>応援しているクラブを選ぶと、ここに次の試合・結果・順位が出ます。</p><button class="btn main" data-open="my">クラブを選ぶ</button></div>';return}
+  const ms=ALL.filter(x=>(x.home&&x.home.id===m.id)||(x.away&&x.away.id===m.id));
+  const t=ms.length?(ms[0].home.id===m.id?ms[0].home:ms[0].away):{id:m.id,name:m.name,short:m.short};
+  let lg=null,row=null;
+  for(const c of C){for(const g of c.data.groups||[]){const r=(g.table||[]).find(r=>r.team&&r.team.id===m.id);if(r&&!row&&['TOP','SD','DN','DT','BF'].includes(c.code)){lg=c;row=r}}}
+  const fin=order(ms.filter(done)),nx=order(ms.filter(x=>!done(x)&&(x.date||'')>=today))[0],ls=fin[fin.length-1];
+  const res=x=>{const w=x.winner;return !w||w==='DRAW'?'d':w===m.id?'w':'l'};
+  const form=fin.slice(-5).map(x=>{const k=res(x);return '<span class="res '+k+'">'+({w:'勝',d:'分',l:'負'})[k]+'</span>'}).join('');
+  const opp=x=>x.home.id===m.id?x.away:x.home;
+  const my=x=>x.home.id===m.id?x.score.home+' - '+x.score.away:x.score.away+' - '+x.score.home;
+  const line=(x,lb)=>'<a href="'+matchUrl(x._c.id,x)+'"><small>'+lb+'　'+esc(md(x.date)+'（'+wd(x.date)+'）'+(x.kickoff&&!done(x)?' '+x.kickoff:'')+'　'+x._c.short)+'</small><span class="ln">vs '+crest(opp(x),'xs')+'<span>'+esc(opp(x).short||opp(x).name)+'</span>'+
+    (done(x)?'<span class="sc">'+esc(my(x))+'</span><span class="res '+res(x)+'">'+({w:'勝',d:'分',l:'負'})[res(x)]+'</span>':'')+'</span></a>';
+  const tc=teamColorOf(t);
+  el.innerHTML='<div class="card myc" style="--tc:'+(tc||'var(--logo-y)')+'">'+
+    '<a class="who" href="'+teamUrl(t)+'">'+crest(t,'lg')+'<span><small>'+STAR.replace('width="24" height="24"','width="14" height="14"')+'MY CLUB</small><b>'+esc(t.name)+'</b><span class="sub">'+esc(lg?lg.short:'')+'</span></span></a>'+
+    '<div class="facts"><div class="fact"><small>順位</small><b>'+(row?row.rank+'<small style="display:inline;font-size:14px">位</small>':'–')+'</b></div><div class="fact"><small>勝点</small><b>'+(row?row.points:'–')+'</b></div><div class="fact f"><small>直近5試合</small><div class="form">'+(form||'<span class="note">まだありません</span>')+'</div></div></div>'+
+    '<div class="acts"><a class="btn" href="'+teamUrl(t)+'">クラブのページ</a><button class="btn" data-open="my">変える</button></div>'+
+    '<div class="nx">'+(nx?line(nx,'次の試合'):'<a href="'+teamUrl(t)+'"><small>次の試合</small><span class="ln">予定されている試合はありません</span></a>')+(ls?line(ls,'前の試合'):'')+'</div></div>';
+}
+document.addEventListener('hsl:myclub',()=>{if(!C.length)return;renderMy();renderMatches();renderStandings()});
 
 /* ---------- 写真（管理画面のトップ写真など。自分でずらして見る） ---------- */
 (async()=>{
@@ -458,6 +516,7 @@ function renderComps(){
   $('cswitch').onclick=e=>{const b=e.target.closest('[data-c]');if(b)pickComp(b.dataset.c)};
   $('mTitle').insertAdjacentHTML('afterend',seasonSelect(SEASON,'season'));
   pickComp(QS.get('c')||'TOP');
+  renderMy();
   pickDay([...DATES].reverse().find(d=>d<=today)||DATES[0]);
   renderPyramid();renderComps();
   /* 速報が届いたら描き直す */
