@@ -113,7 +113,7 @@ td.n,th.n{text-align:center}
 </main>
 <div class="toast" id="toast"></div>
 <div class="busy" id="busy"><span id="busyT">動かしています…</span></div>
-<script src="client.js?v=mvg5vvo1"></script>
+<script src="client.js?v=mx2hj2d5"></script>
 <script>
 (function () {
   'use strict';
@@ -169,14 +169,14 @@ td.n,th.n{text-align:center}
     var lastDone = info.matches.every(function (m) { return m.confirmed; });
     var s = [];
     s.push(stepHtml(1, '事務局', 'jimu', '運営ダッシュボードに入ってみる',
-      '<p>事務局の担当者が使う画面です。<b>「シーズン」</b>に、1年でやること（設定・大会と競技規則・参加クラブ・選手登録・日程・ホームページ）が順番に並んでいて、すべてここからできます。スプレッドシートを開く必要はありません。</p><div class="hint">事務局のパスコード：<span class="pass">' + esc(info.pass) + '</span><br>北海道リーグ担当のパスコード：<span class="pass">' + esc(info.passTop || '') + '</span>（担当のリーグだけが見えます）</div>',
+      '<p>事務局の担当者が使う画面です。<b>「ホーム」</b>に今日やることと試合の進み具合、<b>「メニュー」→「シーズンの準備」</b>に、1年でやること（設定・大会と競技規則・参加クラブ・選手登録・日程・ホームページ）が順番に並んでいて、すべてここからできます。スプレッドシートを開く必要はありません。</p><div class="hint">事務局のパスコード：<span class="pass">' + esc(info.pass) + '</span><br>北海道リーグ担当のパスコード：<span class="pass">' + esc(info.passTop || '') + '</span>（担当のリーグだけが見えます）</div>',
       '', false, a(L.admin, 'ダッシュボードを開く')));
     s.push(stepHtml(2, 'クラブ（札幌あおぞらFC）', 'club', '選手を登録する（追加登録）',
       '<p>あおぞらFCのチームページを開いて、<b>「選手登録」</b>から新しい選手を申請します。名前・生年月日・背番号・JFAの登録番号を入れます（架空で大丈夫）。</p>' +
       '<div class="hint">追加登録は<b>出たい試合の5日前まで</b>に申請します。4月10日の申請なら、4月25日の第1節に出られます。</div>',
       'あおぞらFCの登録選手：' + info.regs + '人' + (info.reqs.all ? '／申請 ' + info.reqs.all + '件' : ''), info.reqs.all > 0, a(club('AOZORA').url, 'あおぞらFCのチームページ')));
     s.push(stepHtml(3, '事務局', 'jimu', '登録の申請を承認する',
-      '<p>ダッシュボードの<b>「登録」</b>で、届いた申請を確かめて「承認」します。承認すると、選手が登録されます。</p>',
+      '<p>ダッシュボードの<b>「クラブ」→「登録申請・締切」</b>で、届いた申請を確かめて「承認」します。承認すると、選手が登録されます。</p>',
       info.reqs.all ? (info.reqs.open ? '確認待ち：' + info.reqs.open + '件' : '申請はすべて確認済み') : 'まだ申請がありません（②を先に）', info.reqs.all > 0 && !info.reqs.open, a(L.admin, 'ダッシュボードを開く')));
     s.push(stepHtml(4, '体験版の時計', 'all', '第1節の2日前に進める',
       '<p>スタメンは試合の前に出します。体験版の日付を<b>4月23日</b>に進めます。</p>', beforeD1 ? '' : '進めました', !(info.clock.day < '2027-04-23'),
@@ -211,7 +211,7 @@ td.n,th.n{text-align:center}
       '<p>第2節から第6節まで、残りの試合を自動で終わらせます。途中の節で、自分で入力してみることもできます（上の日付から節の日を選んで、⑤〜⑩をくり返す）。</p><div class="hint">自動で終わらせた試合は、審判報告書だけは出していません。ダッシュボードの「やること」に「審判報告書が出ていません」と出ます（本物でも、出ていない試合はこのように知らせます）。</div>',
       lastDone ? 'リーグが終わりました' : '', lastDone, b('season', '残りの試合をすべて自動で終わらせる', 'time')));
     s.push(stepHtml(14, '事務局', 'jimu', 'リーグの終わり：最終順位・処分・記録',
-      '<p>最終の順位表・得点ランキング・警告退場の記録・処分（出場停止）の記録を確かめます。処分の決定通知は、ダッシュボードの<b>「処分」「決定通知」</b>から作って送ります。</p>',
+      '<p>最終の順位表・得点ランキング・警告退場の記録・処分（出場停止）の記録を確かめます。処分は、ダッシュボードの<b>「規律」→「処分の流れ」</b>で、確認 → 決定通知 → 送信 の順に進めます。</p>',
       '', false, a(L.public, '公開ページ（最終順位）') + a(L.admin, 'ダッシュボード', 'sub')));
     $('steps').innerHTML = s.join('');
 
