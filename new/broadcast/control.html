@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>配信操作｜北海道サッカーリーグ</title>
+<!-- 配信担当の操作画面（パソコン・タブレット）。URL の t は配信担当の合言葉（試合ごと）。ほかの人に渡さない -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../brand/tokens.css?v=20261130">
+<style>
+:root{--ink:#0d1117;--sub:#5c6773;--line:#dde3e9;--bg:#f3f5f7;--card:#fff;--pale:#eef1f4;--y:#F6E14F;--rb:#d62f3b;--gi:#2f7517;--shadow:0 1px 2px rgba(13,17,23,.06),0 1px 6px rgba(13,17,23,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans JP",sans-serif}
+button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:var(--pale)}
+button:disabled{opacity:.35;cursor:default}
+button.p{background:var(--y);border-color:var(--y);font-weight:900}
+button.dk{background:#0d1117;border-color:#0d1117;color:#fff}
+button.r{border-color:var(--rb);color:var(--rb)}
+button.on{background:#0d1117;border-color:#0d1117;color:#fff}
+input,select{font:inherit;border:1px solid #c9d1d9;border-radius:8px;padding:6px 10px;min-height:40px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #E3BE0B;border-color:#E3BE0B}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.top h1{margin:0;font-size:17px;font-weight:900;flex:1;min-width:240px}
+.top h1 small{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.conn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sub)}
+.conn i{width:10px;height:10px;border-radius:50%;background:#c9d1d9}
+.conn.ok i{background:#3fb950}.conn.ng i{background:var(--rb)}.conn.ng{color:var(--rb)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
+.tag.test{background:var(--y)}.tag.live{background:var(--rb);color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:16px;padding:16px 18px 60px;align-items:start}
+.card{background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
+.card h2 small{font-weight:500;color:var(--sub);font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ph button{min-height:64px;border-radius:10px;font:800 20px/1 var(--font-bc);letter-spacing:.06em}
+.ph button small{display:block;font:500 11px/1.4 "Noto Sans JP",sans-serif;letter-spacing:0;margin-top:4px}
+.clk{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clk .big{font:800 46px/1 var(--font-bc);font-variant-numeric:tabular-nums;min-width:150px}
+.clk .add{font:700 22px/1 var(--font-bc);color:var(--rb)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tp{border-radius:10px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.tp .hd{background:var(--c);color:var(--ci);padding:10px 14px;font-weight:900;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.tp .hd b{font:800 30px/1 var(--font-bc)}
+.tp .bd{padding:12px 14px}
+.tp .ev{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp .ev button{border-radius:8px;min-height:54px;font:800 17px/1.1 var(--font-bc);letter-spacing:.04em}
+.tp .ev .goal{grid-column:1/-1;min-height:64px;font-size:26px;background:var(--c);border-color:var(--c);color:var(--ci)}
+.tp .ev .yc{border-left:8px solid #F4D331}.tp .ev .rc{border-left:8px solid #E42335}.tp .ev .sy{border-left:8px solid #F4D331;box-shadow:inset 6px 0 0 #E42335}
+.tp .ev .sub{grid-column:1/-1}
+.st{margin-top:12px;border-top:1px solid var(--pale);padding-top:10px}
+.st .it{display:grid;grid-template-columns:1fr 40px 44px 40px;gap:6px;align-items:center;margin:4px 0}
+.st .it span{font-size:13px;font-weight:700}
+.st .it b{text-align:center;font:800 22px/1 var(--font-bc)}
+.st .it b.nm{color:#b8c0c9;font-size:16px}
+.st .it button{min-height:36px;padding:0;border-radius:8px}
+.pv{position:sticky;top:76px}
+.pv .fr{width:100%;aspect-ratio:16/9;border:0;background:#2b3138;border-radius:8px;display:block}
+.gb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gb button{border-radius:8px;font-size:13px;min-height:40px}
+.gb .wide{grid-column:1/-1}
+.ql{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
+.ql li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--pale)}
+.ql li b{min-width:110px}
+.ql li .s{color:var(--sub);flex:1}
+.ql li button{min-height:30px;padding:2px 10px;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--pale);padding:6px;text-align:left;vertical-align:middle}
+th{background:#f6f8fa;color:var(--sub);font-size:12px}
+td .tc{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+tr.cx td{color:#a3abb4;text-decoration:line-through}
+td button{min-height:30px;padding:2px 10px;font-size:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1117;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;display:none;z-index:60;max-width:90vw}
+.toast.err{background:var(--rb)}
+.modal{position:fixed;inset:0;background:rgba(13,17,23,.5);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 12px;overflow:auto}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:12px;width:min(760px,100%);padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.box h3{margin:0 0 10px;font-size:17px;font-weight:900}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.pl button{border-radius:8px;text-align:left;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px}
+.pl button b{font:800 22px/1 var(--font-bc);min-width:32px;text-align:right}
+.pl button span{font-size:13px;line-height:1.2}
+.pl button small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.pl button.sel{background:#0d1117;color:#fff;border-color:#0d1117}.pl button.sel small{color:#c9d1d9}
+.pl button.dim{opacity:.45}
+.pg{font-size:12px;font-weight:900;color:var(--sub);margin:12px 0 0}
+.note{background:var(--pale);border-radius:8px;padding:8px 12px;font-size:13px}
+.url{font:12px monospace;word-break:break-all;background:var(--pale);padding:6px 8px;border-radius:6px}
+@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static}}
+@media(max-width:720px){.teams{grid-template-columns:1fr}.ph{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 id="title">配信操作<small id="sub">読み込み中…</small></h1>
+  <span id="mode" class="tag"></span>
+  <span class="conn" id="conn"><i></i><span>接続を確認中</span></span>
+  <button type="button" onclick="copyObs()">OBS用のURLをコピー</button>
+  <button type="button" onclick="openSettings()">設定</button>
+</div>
+<div class="wrap">
+  <div>
+    <div class="card"><h2>試合の進み</h2>
+      <div class="ph">
+        <button type="button" id="bKO" onclick="go('kickoff')">KICK OFF<small>前半を始める</small></button>
+        <button type="button" id="bHT" onclick="go('halftime')">HALF TIME<small>前半を終える</small></button>
+        <button type="button" id="bSH" onclick="go('secondhalf')">SECOND HALF<small>後半を始める</small></button>
+        <button type="button" id="bFT" onclick="go('fulltime',null,'試合を終えます。よろしいですか？')">FULL TIME<small>試合を終える</small></button>
+      </div>
+    </div>
+    <div class="card"><h2>時計 <small>前半・後半の終わりは自動では止まりません。ボタンで終えてください</small></h2>
+      <div class="clk"><span class="big" id="clk">00:00</span><span class="add" id="add"></span>
+        <div class="row">
+          <button type="button" id="bPause" onclick="go(S&&S.clock.pausedAt?'resume':'pause')">一時停止</button>
+          <button type="button" onclick="adj(-60)">−1分</button><button type="button" onclick="adj(-10)">−10秒</button><button type="button" onclick="adj(-1)">−1秒</button>
+          <button type="button" onclick="adj(1)">＋1秒</button><button type="button" onclick="adj(10)">＋10秒</button><button type="button" onclick="adj(60)">＋1分</button>
+          <input id="setT" placeholder="23:45" style="width:90px"><button type="button" onclick="setClock()">この時刻にする</button>
+        </div>
+      </div>
+    </div>
+    <div class="teams" id="teams"></div>
+    <div class="card" style="margin-top:14px"><h2>記録 <small>訂正・取り消しはここから。再表示は演出だけ（スコア・カード数は変わりません）</small></h2>
+      <div style="overflow-x:auto"><table><thead><tr><th>時間</th><th>チーム</th><th>種類</th><th>選手</th><th>状態</th><th></th></tr></thead><tbody id="evs"></tbody></table></div>
+    </div>
+  </div>
+  <div class="pv">
+    <div class="card"><h2>プレビュー <small>OBS に出るものと同じ</small></h2><iframe class="fr" id="pv" title="プレビュー"></iframe></div>
+    <div class="card"><h2>グラフィック</h2>
+      <div class="gb">
+        <button type="button" id="gBug" onclick="go('bug',{on:!(S&&S.show.bug)})">スコアバグ</button>
+        <button type="button" onclick="go('endCues')">テロップを終える</button>
+        <button type="button" class="r" id="gHide" onclick="go('hideAll',{on:!(S&&S.show.hideAll)})">すべて消す（緊急）</button>
+        <button type="button" onclick="big('PRE','preview')">対戦カード</button>
+        <button type="button" onclick="big('PRE','lineups')">スタメン</button>
+        <button type="button" onclick="go('big',{})">大きな画面を消す</button>
+        <button type="button" onclick="big('HT','stats')">前半スタッツ</button>
+        <button type="button" onclick="big('HT','events')">試合経過</button>
+        <button type="button" onclick="big('HT','lineups')">出場選手</button>
+        <button type="button" onclick="big('HT','wait')">待機画面</button>
+        <button type="button" onclick="go('big',{mode:'HT',auto:true})">HT 自動切り替え</button>
+        <button type="button" onclick="big('FT','final')">最終結果</button>
+        <button type="button" onclick="big('FT','stats')">最終スタッツ</button>
+        <button type="button" onclick="big('FT','events')">試合全体の経過</button>
+        <button type="button" onclick="go('big',{mode:'FT',auto:true})">FT 自動切り替え</button>
+        <button type="button" class="wide" onclick="replayStatus()">節目のテロップをもう一度（KO/HT/SH/FT）</button>
+      </div>
+    </div>
+    <div class="card"><h2>表示の待ち <small>イベントのテロップは1つずつ順番に出ます</small></h2><ul class="ql" id="queue"></ul></div>
+  </div>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="./bc-api.js?v=20261130"></script>
+<script src="./bc-render.js?v=20261130"></script>
+<script>
+'use strict';
+const q=BCAPI.q,MID=q.get('match')||'',T=q.get('t')||'',$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let I=null,V=null,S=null,K='',skew=0,lastOk=0,assets={emblems:{},colors:{}},pend=null;
+const NAMES={goal:'ゴール',yellow:'警告',red:'一発退場',second:'2枚目の警告',sub:'交代'};
+const STATN={shotOn:'シュート 枠内（得点以外）',shotOff:'シュート 枠外',shotBlk:'シュート ブロック',ck:'コーナーキック',fk:'フリーキック',fouls:'ファウル',offside:'オフサイド',saves:'セーブ',poss:'ボール支配率 %',pass:'パス成功率 %'};
+function toast(m,err){const t=$('toast');t.textContent=m;t.className='toast'+(err?' err':'');t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',err?7000:2500);}
+/* 操作：同じ操作の送り直しで二重にならないよう、押したときの番号（rid）を付ける */
+let seq=0;
+async function op(name,args,rid){
+  rid=rid||('c'+Date.now().toString(36)+'-'+(++seq));
+  try{
+    const v=await BCAPI.post({api:'bcop'},{match:MID,t:T,op:name,args:args||{},rid,by:'配信'});
+    if(!v.ok){toast(v.error,true);return v;}
+    apply(v);if(v.msg)toast(v.msg);return v;
+  }catch(e){pend={name,args,rid};toast('送れませんでした。通信を確かめて、もう一度押してください（二重には登録されません）',true);return {ok:false,error:'通信'};}
+}
+const go=(name,args,confirmMsg)=>{if(confirmMsg&&!confirm(confirmMsg))return;return op(name,args);};
+const adj=d=>op('adjust',{d});
+function setClock(){const m=/^(\d{1,3}):(\d{2})$/.exec($('setT').value.trim());if(!m){toast('「23:45」の形で入れてください',true);return;}op('setclock',{sec:+m[1]*60+(+m[2])});}
+const big=(mode,screen)=>op('big',{mode,screen});
+function replayStatus(){const k=prompt('もう一度出すテロップ（KO・HT・SH・FT）','FT');if(k)op('replayStatus',{kind:k.trim().toUpperCase()});}
+function apply(v){
+  if(!v||!v.ok)return;V=v;S=v.st;skew=v.now-Date.now();lastOk=Date.now();
+  if(v.k&&!K){K=v.k;startPreview();}
+  draw();
+}
+/* 読み込み：最初に合言葉を確かめ（ping）、試合の情報を読み、あとは1秒ごとに状態を読む */
+async function boot(){
+  const a=await Promise.all([fetch('../emblems/index.json').then(r=>r.json()).catch(()=>({})),fetch('../team-colors.json').then(r=>r.json()).catch(()=>({}))]);
+  assets={emblems:a[0]||{},colors:(a[1]&&a[1].colors)||{}};
+  const v=await op('ping');
+  if(!v||!v.ok){$('sub').textContent=v&&v.error||'開けませんでした';return;}
+  const info=await BCAPI.get({api:'bcinfo',match:MID,k:K});
+  if(!info.ok){toast(info.error,true);return;}
+  I=info;
+  $('title').firstChild.textContent=(I.test?'【テスト】':'')+I.home.name+' vs '+I.away.name;
+  $('sub').textContent=[I.match.comp,I.match.round,I.match.no?'No.'+I.match.no:'',I.match.date,I.match.kickoff,I.match.venue].filter(Boolean).join('　')+(I.lineupSource.home!=='lineup'||I.lineupSource.away!=='lineup'?'　※スタメンが未提出のチームは登録選手から選びます':'');
+  $('mode').textContent=I.test?'テスト（本番の記録に出ません）':'本番';$('mode').className='tag '+(I.test?'test':'live');
+  drawTeams();draw();
+  setInterval(poll,1000);setInterval(tickClock,200);
+}
+async function poll(){try{const v=await BCAPI.get({api:'bc',match:MID,k:K});if(v&&v.ok){V=v;S=v.st;skew=v.now-Date.now();lastOk=Date.now();draw();}}catch(e){}}
+function startPreview(){const u=new URL('./overlay.html',location.href);u.searchParams.set('match',MID);u.searchParams.set('k',K);if(q.get('api'))u.searchParams.set('api',q.get('api'));u.searchParams.set('preview','1');$('pv').src=u.toString();}
+function obsUrl(){const u=new URL('./overlay.html',location.href);u.searchParams.set('match',MID);u.searchParams.set('k',K);if(q.get('api'))u.searchParams.set('api',q.get('api'));return u.toString();}
+function copyObs(){const u=obsUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('OBS用のURLをコピーしました（幅1920・高さ1080のブラウザソースに）')).catch(()=>prompt('OBS用のURL',u));}
+function team(side){const t=I[side],c=t.color||assets.colors[t.id]||'#5b6b7c';return {...t,color:c,ink:BCR.ink(c)};}
+function players(side){return (I.players&&I.players[side])||[];}
+function pl(side,pid){return players(side).find(p=>String(p.pid)===String(pid));}
+function nowS(){return Date.now()+skew;}
+function elapsed(){if(!S||!S.clock.half)return 0;const c=S.clock,base=c.half===2?S.halfLen:0,end=c.stoppedAt||c.pausedAt||nowS();return Math.max(base,base+(end-c.startAt)/1000+(c.adj||0));}
+function tickClock(){
+  if(!S)return;const c=S.clock,el=elapsed(),lim=(c.half||1)*S.halfLen;
+  $('clk').textContent=S.phase==='HALF_TIME'?'HT':S.phase==='FULL_TIME'?'FT':BCR.mmss(Math.min(el,lim));
+  $('add').textContent=c.half&&el>lim&&!/HALF_TIME|FULL_TIME/.test(S.phase)?'+'+BCR.mmss(el-lim):'';
+  const ok=Date.now()-lastOk<3500,cn=$('conn');cn.className='conn '+(ok?'ok':'ng');
+  cn.lastChild.textContent=ok?'つながっています':'通信が切れています（最後 '+new Date(lastOk).toLocaleTimeString('ja-JP')+'）';
+}
+/* チームの操作（ホームは左、アウェイは右。チームの色で間違いを防ぐ） */
+function drawTeams(){
+  $('teams').innerHTML=['home','away'].map(side=>{const t=team(side);return `<div class="tp" style="--c:${t.color};--ci:${t.ink}"><div class="hd"><span>${side==='home'?'HOME':'AWAY'}　${esc(t.name)}</span><b id="sc_${side}">0</b></div><div class="bd">
+    <div class="ev"><button type="button" class="goal" onclick="goal('${side}')">GOAL</button>
+      <button type="button" class="yc" onclick="pick('${side}','yellow')">YELLOW</button><button type="button" class="rc" onclick="pick('${side}','red')">RED</button>
+      <button type="button" class="sy" onclick="pick('${side}','second')">2ND YELLOW</button><button type="button" onclick="pick('${side}','goalFirst')">得点者を選んでGOAL</button>
+      <button type="button" class="sub" onclick="pick('${side}','sub')">SUBSTITUTION（交代）</button></div>
+    <div class="st" id="st_${side}"></div></div></div>`;}).join('');
+}
+function draw(){
+  if(!S||!I)return;
+  const ph=S.phase;
+  $('bKO').disabled=ph!=='PRE_MATCH';$('bHT').disabled=ph!=='FIRST_HALF';$('bSH').disabled=ph!=='HALF_TIME';$('bFT').disabled=ph!=='SECOND_HALF';
+  ['bKO','bHT','bSH','bFT'].forEach(id=>$(id).classList.toggle('p',!$(id).disabled));
+  $('bPause').textContent=S.clock.pausedAt?'再開':'一時停止';$('bPause').disabled=!S.clock.half||!!S.clock.stoppedAt;
+  $('gBug').classList.toggle('on',!!S.show.bug);$('gHide').classList.toggle('on',!!S.show.hideAll);
+  ['home','away'].forEach(side=>{const e=$('sc_'+side);if(e)e.textContent=V.d.score[side];});
+  drawStats();drawEvents();drawQueue();tickClock();
+}
+function drawStats(){
+  const h=String(S.clock.half||1),items=(I.stats||{})[S.mode]||[];
+  ['home','away'].forEach(side=>{
+    const box=(S.stats[h]||{})[side]||{},all=V.stats.all[side];
+    $('st_'+side).innerHTML=`<div class="row" style="justify-content:space-between"><b style="font-size:13px">スタッツ（${h==='2'?'後半':'前半'}）</b><span style="font-size:12px;color:var(--sub)">試合全体：シュート ${all.shots??'—'}・枠内 ${all.sot??'—'}・CK ${all.ck??'—'}</span></div>`+
+      (items.length?items.map(k=>`<div class="it"><span>${STATN[k]}</span><button type="button" onclick="op('stat',{team:'${side}',key:'${k}',half:${h},d:-1})">−</button><b class="${box[k]==null?'nm':''}" title="${box[k]==null?'未計測（＋で数え始める）':''}">${box[k]==null?'—':box[k]}</b><button type="button" onclick="op('stat',{team:'${side}',key:'${k}',half:${h},d:1})">＋</button></div>`).join(''):'<div class="note">BASIC：得点・警告・退場・交代だけを数えます（設定で変えられます）</div>')+(items.length?'<div style="font-size:11px;color:var(--sub);margin-top:4px">— は未計測（0 ではありません。スタッツの画面に出しません）</div>':'');
+  });
+}
+function evPlayer(e){const side=e.type==='goal'&&e.kind==='og'?(e.team==='home'?'away':'home'):e.team,p=pl(side,e.pid),p2=pl(side,e.pid2);
+  if(e.type==='sub')return `IN ${esc(p2?p2.no+' '+p2.name:'')}／OUT ${esc(p?p.no+' '+p.name:'')}`;
+  return p?esc(p.no+' '+p.name):(e.type==='goal'?'<b style="color:var(--rb)">得点者なし</b>':'');}
+function drawEvents(){
+  const ev=S.events.slice().sort((a,b)=>b.half-a.half||b.sec-a.sec||b.at-a.at);
+  $('evs').innerHTML=ev.map(e=>{const t=team(e.team),cx=e.status==='cancelled';
+    return `<tr class="${cx?'cx':''}"><td>${esc(e.label)}</td><td><i class="tc" style="background:${t.color}"></i>${esc(t.short)}</td><td>${NAMES[e.type]}${e.kind==='pk'?'（PK）':e.kind==='og'?'（OG）':''}${(e.type==='red'||e.type==='second')&&e.onField===false?'（人数は減らない）':''}</td><td>${evPlayer(e)}</td><td>${cx?'取り消し':e.ver>1?'訂正 '+(e.ver-1)+'回':'登録'}</td>
+      <td style="white-space:nowrap">${cx?'':`${e.type==='goal'?`<button type="button" onclick="pick('${e.team}','scorer','${e.id}')">得点者</button>`:''}<button type="button" onclick="editEv('${e.id}')">訂正</button><button type="button" onclick="op('replay',{id:'${e.id}'})">再表示</button><button type="button" class="r" onclick="if(confirm('取り消します（スコア・カードも元にもどります）'))op('cancel',{id:'${e.id}'})">取消</button>`}</td></tr>`;}).join('')||'<tr><td colspan="6" style="color:var(--sub)">まだありません</td></tr>';
+}
+function drawQueue(){
+  const now=nowS(),L={goal:'GOAL',scorer:'得点者',yellow:'警告',red:'退場',second:'2枚目',sub:'交代',KO:'KICK OFF',HT:'HALF TIME',SH:'SECOND HALF',FT:'FULL TIME'};
+  const list=S.cues.filter(c=>c.dur>0&&c.start+c.dur>now).sort((a,b)=>a.start-b.start);
+  $('queue').innerHTML=list.map(c=>{const on=c.start<=now;return `<li><b>${on?'▶ ':''}${L[c.kind]||c.kind}</b><span class="s">${esc((c.data&&c.data.name)||'')} ${on?'表示中':'あと '+Math.ceil((c.start-now)/1000)+'秒'}</span>${on?'':`<button type="button" onclick="op('moveCue',{cue:'${c.id}',dir:-1})">↑</button><button type="button" onclick="op('moveCue',{cue:'${c.id}',dir:1})">↓</button>`}<button type="button" onclick="op('skip',{cue:'${c.id}'})">${on?'終える':'飛ばす'}</button></li>`;}).join('')||'<li><span class="s">待っているものはありません</span></li>';
+}
+/* ゴール：押した時点で登録（時間を残す）→ 得点者は あとから選ぶ（26-1） */
+async function goal(side){const v=await op('goal',{team:side});if(v&&v.ok&&v.ev)pick(side,'scorer',v.ev);}
+/* 選手を選ぶ */
+let P={};
+function onField(side){const on={};players(side).forEach(p=>{if(p.starter)on[p.pid]=1;});
+  S.events.filter(e=>e.status!=='cancelled'&&e.team===side).sort((a,b)=>+a.id.slice(1)-+b.id.slice(1)).forEach(e=>{if(e.type==='sub'){delete on[e.pid];if(e.pid2)on[e.pid2]=1;}if(e.type==='red'||e.type==='second')delete on[e.pid];});return on;}
+function pick(side,kind,evId){
+  const ps=side&&kind==='scorer'&&evId?null:null;
+  P={side,kind,evId,out:'',inn:'',gk:''};
+  if(kind==='scorer'){const e=S.events.find(x=>x.id===evId);P.gk=e&&e.kind||'';}
+  drawPick();$('modal').classList.add('on');setTimeout(()=>{const f=$('pq');if(f)f.focus();},50);
+}
+function drawPick(){
+  const k=P.kind,side=P.kind==='scorer'&&P.gk==='og'?(P.side==='home'?'away':'home'):P.side,t=team(P.side);
+  const on=onField(side),y={},off={};S.events.filter(e=>e.status!=='cancelled').forEach(e=>{if(e.type==='yellow')y[e.pid]=(y[e.pid]||0)+1;if(e.type==='red'||e.type==='second')off[e.pid]=1;});
+  const subOut={};S.events.filter(e=>e.status!=='cancelled'&&e.type==='sub'&&e.team===side).forEach(e=>subOut[e.pid]=1);
+  const f=($('pq')&&$('pq').value||'').trim();
+  const match=p=>!f||String(p.no)===f||p.name.indexOf(f)>=0;
+  const grp=(title,list)=>list.length?`<div class="pg">${title}</div><div class="pl">${list.filter(match).map(p=>`<button type="button" class="${(P.out===p.pid||P.inn===p.pid)?'sel':''}${off[p.pid]?' dim':''}" onclick="choose('${p.pid}')"><b>${esc(p.no)}</b><span>${esc(p.name)}<small>${esc(p.pos)}${y[p.pid]?'・警告'+y[p.pid]:''}${off[p.pid]?'・退場':''}${subOut[p.pid]?'・交代で退いた':''}</small></span></button>`).join('')}</div>`:'';
+  const all=players(side),fld=all.filter(p=>on[p.pid]),bench=all.filter(p=>!on[p.pid]&&!subOut[p.pid]&&!off[p.pid]),gone=all.filter(p=>!on[p.pid]&&(subOut[p.pid]||off[p.pid]));
+  const T={yellow:'警告（YELLOW CARD）',red:'一発退場（RED CARD）',second:'2枚目の警告による退場',sub:'交代（SUBSTITUTION）',scorer:'得点者を選ぶ',goalFirst:'得点者を選んでからゴール'}[k];
+  const step=k==='sub'?(P.out?'入る選手（IN）を選んでください':'出る選手（OUT）を選んでください'):'選手を選んでください';
+  const gk=(k==='scorer'||k==='goalFirst')?`<div class="row" style="margin:8px 0">得点の種類：${['','pk','og'].map(x=>`<button type="button" class="${P.gk===x?'on':''}" onclick="P.gk='${x}';drawPick()">${x===''?'通常':x==='pk'?'PK':'オウンゴール（相手の選手）'}</button>`).join('')}</div>`:'';
+  const timeIn=k!=='scorer'?`<div class="row" style="margin-top:10px"><span style="font-size:12px;color:var(--sub)">発生時間（空欄なら今）</span><input id="pt" placeholder="例 23:45" style="width:100px"></div>`:'';
+  $('mbox').innerHTML=`<h3 style="border-left:6px solid ${t.color};padding-left:10px">${esc(t.name)}　${T}</h3>${gk}<div class="row"><input id="pq" placeholder="背番号か名前で探す" oninput="drawPick()" value="${esc(f)}" style="flex:1"><button type="button" onclick="closeM()">やめる</button>${k==='scorer'?'<button type="button" onclick="closeM()">あとで選ぶ</button>':''}</div>
+    <div class="note" style="margin-top:8px">${step}</div>${k==='sub'&&P.out?'':grp(k==='sub'?'出場中':'出場中',fld)}${k==='sub'&&!P.out?'':grp(k==='sub'?'控え（入れる選手）':'控え・ベンチ',bench)}${k==='sub'?'':grp('交代で退いた・退場',gone)}${timeIn}`;
+  const pq=$('pq');if(pq&&f){pq.focus();pq.setSelectionRange(f.length,f.length);}
+}
+function closeM(){$('modal').classList.remove('on');}
+function secOf(){const el=$('pt');if(!el||!el.value.trim())return '';const m=/^(\d{1,3}):(\d{2})$/.exec(el.value.trim());if(!m){toast('時間は「23:45」の形で',true);return null;}return +m[1]*60+(+m[2]);}
+async function choose(pid){
+  const k=P.kind,side=P.side,sec=secOf();if(sec===null)return;
+  if(k==='sub'){if(!P.out){P.out=pid;drawPick();return;}P.inn=pid;closeM();return op('sub',{team:side,pid:P.out,pid2:pid,sec});}
+  closeM();
+  if(k==='scorer')return op('scorer',{id:P.evId,pid,kind:P.gk});
+  if(k==='goalFirst')return op('goal',{team:side,pid,kind:P.gk,sec});
+  const v=await op(k,{team:side,pid,sec});
+  if(v&&!v.ok&&/2枚目/.test(v.error||'')&&confirm('この選手は2枚目の警告です。「2枚目の警告による退場」で登録しますか？'))op('second',{team:side,pid,sec});
+}
+/* 訂正：時間・選手・種類（前の内容は履歴に残る） */
+function editEv(id){
+  const e=S.events.find(x=>x.id===id);if(!e)return;
+  const side=e.type==='goal'&&e.kind==='og'?(e.team==='home'?'away':'home'):e.team,opts=players(side).map(p=>`<option value="${p.pid}"${p.pid===e.pid?' selected':''}>${esc(p.no+' '+p.name)}</option>`).join('');
+  const m=Math.floor(e.sec/60),s=Math.floor(e.sec%60);
+  $('mbox').innerHTML=`<h3>記録の訂正（${NAMES[e.type]}・${esc(e.label)}）</h3>
+    <div class="row"><label>前後半 <select id="eh"><option value="1"${e.half===1?' selected':''}>前半</option><option value="2"${e.half===2?' selected':''}>後半</option></select></label>
+      <label>時間（通しの分:秒）<input id="et" value="${m}:${String(s).padStart(2,'0')}" style="width:100px"></label>
+      <label>チーム <select id="es"><option value="home"${e.team==='home'?' selected':''}>${esc(team('home').short)}</option><option value="away"${e.team==='away'?' selected':''}>${esc(team('away').short)}</option></select></label></div>
+    <div class="row" style="margin-top:8px"><label>${e.type==='sub'?'OUT':'選手'} <select id="ep"><option value="">（なし）</option>${opts}</select></label>
+      ${e.type==='sub'?`<label>IN <select id="ep2">${players(side).map(p=>`<option value="${p.pid}"${p.pid===e.pid2?' selected':''}>${esc(p.no+' '+p.name)}</option>`).join('')}</select></label>`:''}
+      ${e.type==='goal'?`<label>種類 <select id="ek"><option value="">通常</option><option value="pk"${e.kind==='pk'?' selected':''}>PK</option><option value="og"${e.kind==='og'?' selected':''}>オウンゴール</option></select></label>`:''}
+      ${e.type==='red'||e.type==='second'?`<label><input type="checkbox" id="eo"${e.onField!==false?' checked':''} style="min-height:0"> ピッチ上の選手（赤カードを常時表示）</label>`:''}</div>
+    <div class="row" style="margin-top:12px"><button type="button" class="p" onclick="saveEdit('${id}')">直す</button><button type="button" onclick="closeM()">やめる</button></div>
+    ${e.hist&&e.hist.length?`<p style="font-size:12px;color:var(--sub)">訂正の履歴：${e.hist.length}件（最後 ${new Date(e.hist[e.hist.length-1].at).toLocaleTimeString('ja-JP')}）</p>`:''}`;
+  $('modal').classList.add('on');
+}
+function saveEdit(id){
+  const m=/^(\d{1,3}):(\d{2})$/.exec($('et').value.trim());if(!m){toast('時間は「23:45」の形で',true);return;}
+  const f={half:+$('eh').value,sec:+m[1]*60+(+m[2]),team:$('es').value,pid:$('ep').value};
+  if($('ep2'))f.pid2=$('ep2').value;if($('ek'))f.kind=$('ek').value;if($('eo'))f.onField=$('eo').checked;
+  closeM();op('edit',{id,fields:f});
+}
+/* 設定：表示時間・数えるスタッツ・前後半の長さ・リセット */
+function openSettings(){
+  if(!S)return;const D=S.dur,L={goal:'ゴール演出',scorer:'得点者',yellow:'警告',red:'一発退場',second:'2枚目',sub:'交代',KO:'KICK OFF',HT:'HALF TIME',SH:'SECOND HALF',FT:'FULL TIME',stats:'前半スタッツ',events:'試合経過',lineups:'出場選手',wait:'待機画面'};
+  $('mbox').innerHTML=`<h3>設定</h3><div class="row"><label>数えるスタッツ <select id="sm">${['BASIC','STANDARD','PRO'].map(m=>`<option${S.mode===m?' selected':''}>${m}</option>`).join('')}</select></label>
+    <label>前後半の長さ（分） <input id="shl" value="${S.halfLen/60}" style="width:70px" ${S.phase!=='PRE_MATCH'?'disabled':''}></label></div>
+    <div class="pg">表示時間（秒）</div><div class="row">${Object.keys(L).map(k=>`<label style="font-size:12px">${L[k]} <input data-d="${k}" value="${D[k]}" style="width:64px"></label>`).join('')}</div>
+    <div class="pg">OBS</div><div class="url">${esc(obsUrl())}</div><p style="font-size:12px;color:var(--sub);margin:6px 0 0">OBS の「ブラウザ」ソースに貼り、幅 1920・高さ 1080、FPS 30 か 60 にします。背景は透明です。</p>
+    <div class="row" style="margin-top:12px"><button type="button" class="p" onclick="saveSettings()">保存</button><button type="button" onclick="closeM()">閉じる</button><span style="flex:1"></span>
+      <button type="button" class="r" onclick="doReset()">${I&&I.test?'テストを最初から':'配信の状態をリセット'}</button></div>`;
+  $('modal').classList.add('on');
+}
+async function saveSettings(){const dur={};document.querySelectorAll('[data-d]').forEach(x=>dur[x.dataset.d]=+x.value);
+  await op('settings',{mode:$('sm').value,dur});if(S.phase==='PRE_MATCH'&&+$('shl').value*60!==S.halfLen)await op('halflen',{min:+$('shl').value});closeM();}
+function doReset(){if(I.test){if(confirm('テストを最初の状態にもどします'))op('reset').then(closeM);return;}
+  const w=prompt('本番の配信の状態（時計・記録・表示）を最初にもどします。公式記録には影響しません。よければ RESET と入れてください');if(w==='RESET')op('reset',{confirm:'RESET'}).then(closeM);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+boot();
+</script>
+</body>
+</html>
