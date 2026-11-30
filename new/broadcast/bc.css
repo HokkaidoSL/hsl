@@ -1,0 +1,128 @@
+/* 配信グラフィック（TYPE 01 STANDARD）。1920×1080 を基準に作り、画面の大きさに合わせて縮める
+   色・文字は brand/tokens.css の --bc-*（BROADCAST_SOURCE 第3章）。スコアバグに NORTH RIDGE は入れない */
+@import url("../brand/tokens.css");
+html,body{margin:0;background:transparent;overflow:hidden}
+body{font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+.bcStage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;pointer-events:none;color:var(--bc-white)}
+.bcStage *{box-sizing:border-box}
+.bcNum{font-family:var(--font-bc);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.bcHide{display:none!important}
+
+/* ── レイヤーA：スコアバグ（左上 48px、600×64：時計130｜ホーム155｜スコア130｜アウェイ185） ── */
+.bcBug{position:absolute;left:var(--bc-safe);top:var(--bc-safe);width:600px;height:64px;display:grid;grid-template-columns:130px 155px 130px 185px;transition:opacity var(--motion-in) var(--ease-out),transform var(--motion-in) var(--ease-out)}
+.bcBug.off{opacity:0;transform:translateY(-12px)}
+.bcBug>div:not(.bcGoal){position:relative;display:flex;align-items:center;overflow:hidden;min-width:0}
+.bcClock{background:var(--bc-clock);color:var(--bc-black);justify-content:center;font-size:30px;font-weight:700;letter-spacing:.01em}
+.bcTeam{background:var(--bc-black);color:var(--bc-white);font-weight:700;font-size:28px;line-height:1;white-space:nowrap;padding:0 12px}
+.bcTeam.h{border-left:8px solid var(--c,#5b6b7c);justify-content:flex-start}
+.bcTeam.a{border-right:8px solid var(--c,#5b6b7c);justify-content:flex-end}
+.bcTeam span{display:block;overflow:hidden;text-overflow:clip}
+.bcScore{background:var(--bc-white);color:var(--bc-black);justify-content:center;font-size:40px;font-weight:800}
+.bcScore i{font-style:normal;margin:0 6px;font-weight:700}
+/* 追加の経過（時計の真下 130×40） */
+.bcAdd{position:absolute;left:var(--bc-safe);top:calc(var(--bc-safe) + 64px);width:130px;height:40px;background:var(--bc-black);color:var(--bc-white);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;transition:opacity var(--motion-in)}
+/* 退場者（チーム名の真下。1人1枚 18×28、間6px） */
+.bcReds{position:absolute;top:calc(var(--bc-safe) + 64px + 6px);display:flex;gap:6px;height:28px}
+.bcReds.h{left:calc(var(--bc-safe) + 130px + 8px)}
+.bcReds.a{left:calc(var(--bc-safe) + 415px);width:185px;justify-content:flex-end;padding-right:8px}
+.bcReds i{width:18px;height:28px;border-radius:2px;background:var(--bc-red);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+
+/* ── ゴール（スコアバグの中、時計を除く 470px） ── */
+.bcBug>.bcGoal{position:absolute;left:130px;top:0;width:470px;height:64px;z-index:2;overflow:hidden;background:var(--c);color:var(--ink2,#fff);clip-path:inset(0 100% 0 0)}
+.bcGoal .row{position:absolute;inset:0;display:flex;align-items:center;gap:18px;padding:0 18px}
+.bcGoal .em{min-width:52px;height:52px;flex:none;display:grid;place-items:center}
+.bcGoal .em img{max-width:52px;max-height:52px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.bcGoal .em b{font:700 20px/1 "Noto Sans JP",sans-serif;border:2px solid currentColor;padding:8px 10px;white-space:nowrap}
+.bcGoal .tx{font:italic 800 46px/1 var(--font-bc);letter-spacing:.02em;transform:skewX(-6deg)}
+.bcGoal .sweep{position:absolute;top:0;bottom:0;width:120px;left:-140px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);mix-blend-mode:soft-light}
+
+/* ── レイヤーB：イベントのテロップ（スコアバグの下、幅600） ── */
+.bcEv{position:absolute;left:var(--bc-safe);width:600px;transform-origin:top center;clip-path:inset(0 0 100% 0)}
+.bcEv .top{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:700 24px/1 var(--font-bc);letter-spacing:.04em;background:var(--tc,var(--bc-black));color:var(--tci,#fff)}
+.bcEv .top .tm{font-size:22px}
+.bcEv .bot{background:var(--bc-black);border-left:8px solid var(--c,#5b6b7c);display:flex;align-items:center;gap:18px;padding:0 18px;min-height:96px}
+.bcEv .ic{flex:none;width:30px;display:grid;place-items:center}
+.bcEv .no{flex:none;min-width:64px;font:700 56px/1 var(--font-bc);text-align:center}
+.bcEv .who{min-width:0}
+.bcEv .who small{display:block;font:500 20px/1.2 "Noto Sans JP",sans-serif;color:var(--bc-sub);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcEv .who b{display:block;font:700 34px/1.2 "Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcCard{width:22px;height:30px;border-radius:2px;display:inline-block;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bcCard.y{background:var(--bc-yellow)}.bcCard.r{background:var(--bc-red)}
+.bcCard2{position:relative;width:30px;height:34px}.bcCard2 .y{position:absolute;left:0;top:0}.bcCard2 .r{position:absolute;left:8px;top:4px}
+.bcEv.second .top{box-shadow:inset 8px 0 0 var(--bc-yellow);padding-left:24px}
+.bcEv .ball{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #151719;position:relative}
+.bcEv .ball:after{content:"";position:absolute;inset:8px;background:#151719;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+/* 交代：IN が上、OUT が下 */
+.bcEv.sub .bot{flex-direction:column;align-items:stretch;gap:0;padding:8px 18px}
+.bcEv.sub .ln{display:flex;align-items:center;gap:16px;min-height:52px}
+.bcEv.sub .ln+.ln{border-top:1px solid var(--bc-rule)}
+.bcEv.sub .ar{font:700 20px/1 var(--font-bc);width:70px;flex:none}
+.bcEv.sub .ar.in{color:var(--bc-in)}.bcEv.sub .ar.out{color:var(--bc-out)}
+.bcEv.sub .no{font-size:40px;min-width:52px}
+.bcEv.sub b{font:700 30px/1.2 "Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── レイヤーC：試合の節目（下中央、幅1320） ── */
+.bcMs{position:absolute;left:300px;bottom:56px;width:1320px;background:var(--bc-black);transform:translateY(0)}
+.bcMs .hd{display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 28px;border-bottom:1px solid var(--bc-rule);font:700 22px/1 "Noto Sans JP",sans-serif;color:var(--bc-sub)}
+.bcMs .hd b{font:800 30px/1 var(--font-bc);letter-spacing:.08em;color:var(--bc-white)}
+.bcMs .mid{display:grid;grid-template-columns:1fr 220px 1fr;align-items:center;height:112px}
+.bcMs .tm{display:flex;align-items:center;gap:18px;padding:0 28px;font:700 38px/1.15 "Noto Sans JP",sans-serif;min-width:0;height:100%}
+.bcMs .tm.h{border-left:10px solid var(--hc);justify-content:flex-end;text-align:right}
+.bcMs .tm.a{border-right:10px solid var(--ac);flex-direction:row-reverse;justify-content:flex-end}
+.bcMs .tm span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bcMs .tm img{width:72px;height:72px;object-fit:contain;flex:none}
+.bcMs .sc{background:var(--bc-white);color:var(--bc-black);height:100%;display:flex;align-items:center;justify-content:center;font:800 64px/1 var(--font-bc)}
+.bcMs .sc i{font-style:normal;margin:0 10px;font-weight:700}
+.bcMs .gl{display:grid;grid-template-columns:1fr 220px 1fr;padding:10px 0 14px;font:500 20px/1.5 "Noto Sans JP",sans-serif;color:var(--bc-sub)}
+.bcMs .gl div{padding:0 28px}.bcMs .gl .h{text-align:right}
+
+/* ── レイヤーD：大きな画面（中央、幅1290・最大の高さ960） ── */
+.bcBig{position:absolute;left:315px;top:60px;width:1290px;max-height:960px;background:var(--bc-black);color:var(--bc-white);overflow:hidden}
+.bcBig:before{content:"";position:absolute;right:-40px;bottom:-60px;width:520px;height:380px;background:url("../brand/ridge-pattern-faint.svg") right bottom/520px auto no-repeat;pointer-events:none}
+.bcBig .band{height:8px;background:var(--ridge-band)}
+.bcBig .ttl{display:flex;justify-content:space-between;align-items:baseline;padding:28px 48px 8px}
+.bcBig .ttl b{font:800 44px/1 var(--font-bc);letter-spacing:.06em}
+.bcBig .ttl span{font:500 22px/1.3 "Noto Sans JP",sans-serif;color:var(--bc-sub)}
+.bcBig .vs{display:grid;grid-template-columns:1fr 240px 1fr;align-items:center;padding:12px 48px 20px}
+.bcBig .vs .t{display:flex;align-items:center;gap:18px;font:700 34px/1.2 "Noto Sans JP",sans-serif;min-width:0}
+.bcBig .vs .t.h{justify-content:flex-end;text-align:right}
+.bcBig .vs .t.a{flex-direction:row-reverse;justify-content:flex-end}
+.bcBig .vs .t img{width:84px;height:84px;object-fit:contain;flex:none}
+.bcBig .vs .t span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bcBig .vs .s{text-align:center;font:800 76px/1 var(--font-bc);background:var(--bc-white);color:var(--bc-black);padding:14px 0;margin:0 20px}
+.bcBig .vs .s i{font-style:normal;margin:0 8px}
+.bcBig .body{padding:8px 48px 40px;position:relative}
+.bcStat{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;gap:20px;height:72px;border-top:1px solid var(--bc-rule)}
+.bcStat .v{font:800 46px/1 var(--font-bc);text-align:center}
+.bcStat .c{display:flex;flex-direction:column;gap:10px}
+.bcStat .c span{text-align:center;font:700 22px/1 var(--font-bc);letter-spacing:.08em;color:var(--bc-sub)}
+.bcStat .bar{display:flex;height:10px;gap:4px}
+.bcStat .bar i{display:block;height:100%}
+.bcStat .bar .n{flex:1;background:var(--bc-rule)}
+.bcList{display:grid;grid-template-columns:1fr 120px 1fr;font:500 26px/1.6 "Noto Sans JP",sans-serif}
+.bcList>div{display:flex;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--bc-rule);min-width:0}
+.bcList .h{justify-content:flex-end;text-align:right}
+.bcList .m{justify-content:center;font:700 26px/1 var(--font-bc);color:var(--bc-sub)}
+.bcList b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcList .n{font:700 26px/1 var(--font-bc);color:var(--bc-sub);flex:none}
+.bcLu{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.bcLu h4{margin:0 0 6px;font:700 26px/1.3 "Noto Sans JP",sans-serif;border-bottom:4px solid var(--c);padding-bottom:8px;display:flex;align-items:center;gap:12px}
+.bcLu h4 img{width:40px;height:40px;object-fit:contain}
+.bcLu ul{list-style:none;margin:0;padding:0}
+.bcLu li{display:grid;grid-template-columns:52px 50px 1fr auto;align-items:center;gap:10px;font:500 23px/1.75 "Noto Sans JP",sans-serif;border-top:1px solid var(--bc-rule)}
+.bcLu li .n{font:700 26px/1 var(--font-bc);text-align:right}
+.bcLu li .p{font:700 18px/1 var(--font-bc);color:var(--bc-sub)}
+.bcLu li .ic{display:flex;gap:6px;align-items:center;color:var(--bc-sub);font:700 18px/1 var(--font-bc)}
+.bcLu li.out{color:var(--bc-sub)}
+.bcLu .sb{margin-top:14px;font:700 18px/1 var(--font-bc);letter-spacing:.1em;color:var(--bc-sub)}
+.bcLu .mini{width:12px;height:17px;border-radius:2px;display:inline-block}
+.bcBig .wait{text-align:center;padding:30px 48px 60px}
+.bcBig .wait b{display:block;font:800 40px/1.2 var(--font-bc);letter-spacing:.12em;color:var(--ridge-yellow)}
+.bcBig .meta{display:flex;gap:28px;justify-content:center;font:500 24px/1.6 "Noto Sans JP",sans-serif;color:var(--bc-sub);padding:0 48px 36px;flex-wrap:wrap}
+.bcBig .dots{position:absolute;right:48px;top:36px;display:flex;gap:8px}
+.bcBig .dots i{width:28px;height:4px;background:var(--bc-rule)}
+.bcBig .dots i.on{background:var(--bc-white)}
+/* プレビュー（操作画面の中）だけ：映像の代わりの背景 */
+body.preview{background:#2b3138 url("../brand/ridge-pattern-faint.svg") right -80px bottom -120px/900px auto no-repeat}
+body.preview .bcStage{outline:1px dashed rgba(255,255,255,.15)}
+.bcTest{position:absolute;right:48px;top:48px;background:var(--bc-yellow);color:var(--bc-black);font:800 22px/1 var(--font-bc);letter-spacing:.1em;padding:8px 14px}
