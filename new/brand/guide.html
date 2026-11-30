@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja" data-hsl-brand="ridge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ブランドガイド｜北海道サッカーリーグ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;1,800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hsl.css?v=20261129b">
+<link rel="stylesheet" href="./tokens.css?v=20261130">
+<link rel="stylesheet" href="./north-ridge.css?v=20261130">
+<style>
+/* このページだけの見た目（色は hsl.css・tokens.css の変数だけを使う） */
+.gh{background:#0a0c0f;color:#fff;position:relative;overflow:hidden}
+.gh:before{content:"";position:absolute;inset:0;background:url("./ridge-pattern-white.svg") right -60px top -40px/620px auto no-repeat;opacity:.07}
+.gh:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--ridge-band)}
+.gh .in{position:relative;padding:56px 24px 64px;max-width:var(--wrap);margin:0 auto}
+.gh .lg{display:flex;align-items:center;gap:14px}
+.gh .lg span{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.gh .lg img{width:42px;height:48px}
+.gh h1{font:800 clamp(40px,7vw,76px)/1 var(--font-num);letter-spacing:.02em;margin:28px 0 8px}
+.gh p{margin:0;color:#c9d1d9;font-size:15px}
+.gh .tag{display:inline-block;margin-top:18px;background:var(--ridge-yellow);color:#0d1117;font:800 13px/1 var(--font-num);letter-spacing:.14em;padding:7px 12px}
+main.wrap{padding-top:8px;padding-bottom:64px}
+.sec{margin-top:48px}
+.sec>p{color:var(--muted);max-width:52em;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:16px}
+.sw{border-radius:var(--r-sm);height:88px;display:flex;align-items:flex-end;padding:10px;font:700 13px/1.2 var(--font-num);letter-spacing:.04em}
+.sw+b{display:block;margin-top:8px;font-size:14px}
+.sw+b+small,.card small{display:block;color:var(--muted);font-size:12px}
+.ridge-demo{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ridge-demo .card{display:flex;flex-direction:column;gap:10px}
+.ridge-demo .bx{height:140px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--card2)}
+.ridge-demo .bx.dk2{background:#0a0c0f}
+.ridge-demo .bx img{max-width:78%;max-height:80%}
+.type{display:grid;gap:12px}
+.type .card b.big{display:block;font-size:30px;line-height:1.3}
+.club{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.club .c{border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card);background:var(--card)}
+.club .g{height:96px;display:flex;align-items:center;gap:12px;padding:0 16px;position:relative}
+.club .g:after{content:"";position:absolute;inset:0;background:url("./ridge-pattern-faint.svg") right -30px center/190px auto no-repeat;opacity:.9;pointer-events:none}
+.club .g .em{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.club .g .em img{max-width:42px;max-height:42px}
+.club .g .em b{font-size:13px;color:#0d1117}
+.club .g strong{font-size:16px;font-weight:900;line-height:1.25}
+.club .m{padding:10px 14px;font:700 13px/1.5 var(--font-num);color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.bc{display:grid;gap:16px}
+.bug{display:grid;grid-template-columns:130px 155px 130px 185px;width:600px;height:64px;font-family:var(--font-bc);max-width:100%}
+.bug>*{display:flex;align-items:center}
+.bug .k{background:var(--bc-clock);color:var(--bc-black);justify-content:center;font-weight:700;font-size:30px;font-variant-numeric:tabular-nums}
+.bug .t{background:var(--bc-black);color:#fff;font:700 26px/1 "Noto Sans JP",sans-serif;padding:0 14px;position:relative}
+.bug .t.h{border-left:8px solid var(--c)}
+.bug .t.a{border-right:8px solid var(--c);justify-content:flex-end}
+.bug .s{background:var(--bc-white);color:var(--bc-black);justify-content:center;font-weight:800;font-size:40px;font-variant-numeric:tabular-nums}
+.bcwrap{overflow-x:auto;padding:24px;background:#5b6470 url("./ridge-pattern-faint.svg") right -40px bottom -60px/300px auto no-repeat;border-radius:var(--r-card)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dos ul{margin:0;padding-left:1.2em}
+.dos li{margin:4px 0}
+.dos .ok{box-shadow:var(--shadow-card),inset 4px 0 0 var(--g-ink)}
+.dos .ng{box-shadow:var(--shadow-card),inset 4px 0 0 var(--red)}
+table.tk{width:100%;border-collapse:collapse;font-size:13px}
+table.tk th,table.tk td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.tk th{background:var(--card2);color:var(--muted);font-size:12px}
+table.tk code{font-size:12px}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.dos{grid-template-columns:1fr}.gh .in{padding:40px 16px 48px}}
+</style>
+</head>
+<body>
+<header class="gh">
+  <div class="in">
+    <div class="lg"><span><img src="../img/hsl-logo.svg" alt="北海道サッカーリーグのロゴ" width="42" height="48"></span><div><b>北海道サッカーリーグ</b><br><small style="color:#9aa4b0;font:600 12px var(--font-num);letter-spacing:.08em">HOKKAIDO SOCCER LEAGUE</small></div></div>
+    <h1>NORTH BEYOND.</h1>
+    <p>北から、その先へ。― 共通の形「NORTH RIDGE（北の稜線）」のブランドガイド</p>
+    <span class="tag">BRAND GUIDE ／ 検討用（承認前）</span>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="sec">
+  <div class="sech"><h2><small>CONCEPT</small>考え方</h2></div>
+  <p>北海道のリーグから、全国へ、その先へ。ロゴの4本の帯（緑・黄・空・青）を、北の山並みの稜線として形にしたのが「NORTH RIDGE」です。Web・SNS・配信で同じ形と同じ色を使い、どこで見ても北海道サッカーリーグだと分かるようにします。</p>
+  <div class="dos">
+    <div class="card ok"><b>基本</b><ul><li>土台は白と黒（Web は白×黒×黄。2026-11-29 決定）</li><li>色を足すのは、ロゴの4色とクラブの色だけ</li><li>NORTH RIDGE は「飾り」。情報（試合・得点・順位）を押し下げない</li></ul></div>
+    <div class="card"><b>使う場所</b><ul><li>Web：見出しの印・トップの背景・フッター</li><li>SNS画像：背景の模様・帯</li><li>配信：オープニング・大きな画面（スタッツ・待機画面）の補助の飾り。<b>スコアバグには使わない</b></li></ul></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>LOGO</small>ロゴ</h2></div>
+  <p>ロゴは今のものをそのまま使います（形・色を変えない）。まわりにロゴの高さの1/4以上の余白をとり、白い丸の台にのせるのを基本にします。小さく使うときは高さ24px以上。</p>
+  <div class="ridge-demo">
+    <div class="card"><div class="bx"><img src="../img/hsl-logo.svg" alt="ロゴ（白い地）"></div><small>白い地の上</small></div>
+    <div class="card"><div class="bx dk2"><span style="width:110px;height:110px;border-radius:50%;background:#fff;display:grid;place-items:center"><img src="../img/hsl-logo.svg" alt="ロゴ（黒い地・白い台）" style="max-width:68px"></span></div><small>黒い地の上は、白い丸の台にのせる</small></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>COLOR</small>色</h2></div>
+  <p>色の番号は <code>brand/tokens.css</code> と <code>hsl.css</code> の変数で使います。画面に直接番号を書きません。</p>
+  <h3>NORTH RIDGE（ロゴの4色）</h3>
+  <div class="grid" id="cRidge"></div>
+  <h3 style="margin-top:24px">Web の土台（DESIGN.md）</h3>
+  <div class="grid" id="cWeb"></div>
+  <h3 style="margin-top:24px">配信 TYPE 01 STANDARD（配信仕様 3-2）</h3>
+  <div class="grid" id="cBc"></div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>NORTH RIDGE</small>共通の形</h2></div>
+  <p>稜線の形は1つだけです（横 → 斜め上 → 横）。向き・角度・太さの比を変えず、ロゴの4色・白・インクの単色で使います。文字の下に置くときは、文字が読める薄さ（白なら5〜8%）にします。</p>
+  <div class="ridge-demo">
+    <div class="card"><div class="bx"><img src="./ridge-master-ink.svg" alt=""></div><b>基本の形（インク）</b><small>ridge-master-ink.svg</small></div>
+    <div class="card"><div class="bx dk2"><img src="./ridge-master-white.svg" alt=""></div><b>基本の形（白）</b><small>ridge-master-white.svg</small></div>
+    <div class="card"><div class="bx"><img src="./ridge-heritage.svg" alt=""></div><b>4色の重なり</b><small>ridge-heritage.svg（見出しの印は ridge-mark.svg）</small></div>
+    <div class="card"><div class="bx dk2"><img src="./ridge-pattern-white.svg" alt="" style="opacity:.25"></div><b>背景の模様</b><small>ridge-pattern-white.svg・ridge-pattern-faint.svg</small></div>
+    <div class="card"><div class="bx"><img src="./ridge-frame.svg" alt=""></div><b>枠</b><small>ridge-frame.svg（大きな画面の角）</small></div>
+    <div class="card"><div class="bx"><span style="display:block;width:80%;height:8px;background:var(--ridge-band)"></span></div><b>4色の帯</b><small>--ridge-band（フッター・トップの下・SNS）</small></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>TYPOGRAPHY</small>文字</h2></div>
+  <div class="type">
+    <div class="card"><small>日本語：Noto Sans JP（本文 400・見出し 900）</small><b class="big" style="font-weight:900">北海道サッカーリーグ 第14節</b></div>
+    <div class="card"><small>Web・SNS の数字と英字：Barlow Condensed 700/800（等幅数字）</small><b class="big" style="font:800 40px/1.1 var(--font-num)">2 - 1　MATCH DAY 14</b></div>
+    <div class="card"><small>配信の数字と英字：Barlow Semi Condensed 700/800（等幅数字。GOAL!! は 800 の斜体）</small><b class="big" style="font:800 40px/1.1 var(--font-bc);font-variant-numeric:tabular-nums">45:00 <i style="font-style:italic">GOAL!!</i></b></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>CLUB COLORS</small>クラブの色とグラデーション</h2></div>
+  <p>クラブの色は、管理システムの「チーム紹介」のチームカラー → <code>team-colors.json</code>（2026-10-22 に調べた色）→ エンブレムの色、の順に決めます。<b>公式に認められた色という意味ではありません。</b>グラデーションは「クラブの色 → 同じ色を45%暗くした色」の135度だけを使い、上にのせる文字は明るさで白か黒を自動で選びます。下は今年度の北海道リーグの登録クラブ（実データ）。</p>
+  <div class="club" id="clubs"><div class="card">読み込み中…</div></div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>BROADCAST</small>配信のスコアバグ（TYPE 01 STANDARD）</h2></div>
+  <p>配信の通常時は白と黒の長方形で、クラブの色は左右の8pxの線だけ。大きさは 600×64px（時計130・ホーム155・スコア130・アウェイ185）、画面の左上から48px。NORTH RIDGE はスコアバグに入れません。下の見本は、クラブ名と色が実データ、時計とスコアは見本です。</p>
+  <div class="bcwrap"><div class="bug" id="bug"></div></div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>DO &amp; DON'T</small>してよいこと・しないこと</h2></div>
+  <div class="dos">
+    <div class="card ok"><b>してよいこと</b><ul><li>稜線を背景にうすく敷く（白5〜8%）</li><li>見出しの英字の前に小さな印を置く</li><li>大きな画面の角に枠を置く</li><li>クラブの色のグラデーションに稜線の模様を重ねる</li></ul></div>
+    <div class="card ng"><b>しないこと</b><ul><li>ロゴの形・色を変える、ロゴを稜線に置きかえる</li><li>稜線の角度・向き・太さの比を変える、ほかの色をつける</li><li>得点・時計・順位などの数字の上に濃く重ねる</li><li>スコアバグの形・並び・色を変える</li><li>仮の色・架空のクラブ・ダミーの選手を本番に出す</li></ul></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sech"><h2><small>FILES</small>ファイル</h2></div>
+  <div class="card scroll"><table class="tk">
+    <tr><th>ファイル</th><th>用途</th></tr>
+    <tr><td><code>new/brand/tokens.css</code></td><td>共通の名前（色・文字・動き）。Web・SNS・配信で同じ名前</td></tr>
+    <tr><td><code>new/brand/north-ridge.css</code></td><td>Web の飾り。<code>html data-hsl-brand="ridge"</code> のときだけ効く。消せば元どおり</td></tr>
+    <tr><td><code>new/brand/ridge-*.svg</code></td><td>稜線の形・4色の重なり・模様・枠・見出しの印</td></tr>
+    <tr><td><code>new/team-colors.json</code></td><td>クラブの色（調べた色。管理システムのチームカラーが先）</td></tr>
+    <tr><td><code>new/emblems/</code></td><td>正式エンブレム（暗い背景用は *-dark.png）</td></tr>
+  </table></div>
+</section>
+</main>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  /* 明るさで白か黒（配信仕様 3-2：背景色に応じて白または黒を自動選択） */
+  function ink(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return '#fff';const n=parseInt(m[1],16);
+    const L=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+    return (.2126*L[0]+.7152*L[1]+.0722*L[2])>.4?'#0d1117':'#fff';}
+  function shade(hex,k){const n=parseInt(hex.slice(1),16);const f=v=>Math.round(v*(1-k)).toString(16).padStart(2,'0');return '#'+f(n>>16&255)+f(n>>8&255)+f(n&255);}
+  const sw=(list)=>list.map(([n,v,note])=>{const c=getComputedStyle(document.documentElement).getPropertyValue(v).trim()||v;
+    return `<div class="card"><div class="sw" style="background:${c};color:${ink(c.length===7?c:'#ffffff')};box-shadow:inset 0 0 0 1px rgba(13,17,23,.08)">${esc(c.toUpperCase())}</div><b>${esc(n)}</b><small>${esc(v)}${note?'・'+esc(note):''}</small></div>`;}).join('');
+  $('cRidge').innerHTML=sw([['緑','--ridge-green'],['黄','--ridge-yellow','操作のアクセント'],['空','--ridge-sky'],['青','--ridge-blue'],['北（暗い面）','--ridge-north','大きな画面・配信の補助のみ']]);
+  $('cWeb').innerHTML=sw([['インク','--ink','文字・黒い面'],['地','--bg'],['カード','--card'],['線','--line'],['うすい文字','--muted'],['リンク','--link'],['赤（負け・退場）','--red-bg']]);
+  $('cBc').innerHTML=sw([['メインブラック','--bc-black'],['時計の背景','--bc-clock'],['補助文字','--bc-sub'],['区切り線','--bc-rule'],['イエローカード','--bc-yellow'],['レッドカード','--bc-red'],['交代 IN','--bc-in'],['交代 OUT','--bc-out']]);
+  Promise.all([fetch('../../results/data/about.json').then(r=>r.json()),fetch('../team-colors.json').then(r=>r.json()),fetch('../emblems/index.json').then(r=>r.json()).catch(()=>({}))])
+  .then(([ab,tc,em])=>{
+    const top=(ab.members||[]).find(x=>/-TOP$/.test(x.comp))||(ab.members||[])[0];
+    const teams=(top&&top.teams)||[],C=(tc&&tc.colors)||{};
+    $('clubs').innerHTML=teams.map(t=>{
+      const c=t.color||C[t.id]||'';const file=em[t.univ]||em[t.name]||'';
+      const base=/^#[0-9a-f]{6}$/i.test(c)?c:'#5b6b7c',g=`linear-gradient(135deg,${base},${shade(base,.45)})`;
+      return `<div class="c"><div class="g" style="background:${g};color:${ink(base)}"><span class="em">${file?`<img src="../emblems/${esc(file)}" alt="">`:`<b>${esc((t.short||t.name).slice(0,2))}</b>`}</span><strong>${esc(t.name)}</strong></div>
+        <div class="m"><span>${c?esc(c.toUpperCase()):'色の登録なし（予備の色）'}</span><span>${t.color?'管理システム':C[t.id]?'team-colors.json':'―'}</span></div></div>`;}).join('')||'<div class="card">クラブのデータがありません</div>';
+    // スコアバグの見本：実際のクラブの名前と色（スコア・時計は見本）
+    const h=teams[0],a=teams[1];
+    if(h&&a){const hc=h.color||C[h.id]||'#5b6b7c',ac=a.color||C[a.id]||'#5b6b7c';
+      $('bug').innerHTML=`<span class="k">23:45</span><span class="t h" style="--c:${hc}">${esc(h.short)}</span><span class="s">0-0</span><span class="t a" style="--c:${ac}">${esc(a.short)}</span>`;}
+  }).catch(e=>{$('clubs').innerHTML='<div class="card">クラブのデータを読み込めませんでした</div>';});
+})();
+</script>
+</body>
+</html>
