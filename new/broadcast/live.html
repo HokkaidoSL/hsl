@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ライブ配信｜北海道サッカーリーグ</title>
+<!-- 生配信とテロップだけのページ（大会一覧には出ない試合・テスト用）。?match=試合ID。配信のリンクが登録された試合だけ映る -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hsl.css?v=20261129b">
+<link rel="stylesheet" href="../brand/tokens.css?v=20261130">
+<style>
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;font-weight:900;margin:6px 0 2px}
+.meta{color:var(--muted);font-size:13px}
+.msg{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px;color:var(--muted);margin-top:16px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:30px;height:34px}
+.top b{font-size:14px}
+.band{height:4px;background:var(--ridge-band)}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<main>
+  <div class="top"><img src="../img/hsl-logo.svg" alt=""><b>北海道サッカーリーグ　ライブ配信</b></div>
+  <h1 id="t">読み込み中…</h1>
+  <div class="meta" id="m"></div>
+  <div id="anchor"></div>
+  <div class="msg" id="msg" hidden></div>
+  <p class="meta" style="margin-top:14px">テロップは公式記録の入力から自動で出ます（速報。公式記録の確定前の内容です）。映像より早く・遅く出るときは「−5秒」「＋5秒」で合わせてください。スマホは「全画面」で横向きにすると見やすくなります。</p>
+</main>
+<script src="./bc-api.js?v=20261130"></script>
+<script src="./bc-render.js?v=20261130b"></script>
+<script src="./bc-live.js?v=20261130b"></script>
+<script>
+(function () {
+  var mid = BCAPI.q.get('match') || '', $ = function (id) { return document.getElementById(id); };
+  var msg = function (t) { $('msg').hidden = false; $('msg').textContent = t; };
+  if (!mid) { $('t').textContent = 'ライブ配信'; msg('試合が指定されていません。'); return; }
+  BCAPI.get({ api: 'bcpub', match: mid }).then(function (v) {
+    if (!v || !v.ok) { $('t').textContent = 'ライブ配信'; msg('この試合は見つかりません。'); return; }
+    if (!v.stream) { $('t').textContent = 'ライブ配信'; msg('この試合の配信はまだ登録されていません。'); return; }
+    var I = v.info, m = I.match;
+    $('t').textContent = I.home.name + ' vs ' + I.away.name;
+    $('m').textContent = [m.comp, m.round, m.no ? 'No.' + m.no : '', m.date, m.kickoff && m.kickoff + ' キックオフ', m.venue].filter(Boolean).join('　');
+    document.title = I.home.short + ' vs ' + I.away.short + '｜ライブ配信';
+    HSL_BC.open(mid, $('anchor'));
+  }).catch(function () { $('t').textContent = 'ライブ配信'; msg('読み込めませんでした。少し待ってから開き直してください。'); });
+})();
+</script>
+</body>
+</html>
