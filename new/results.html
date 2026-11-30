@@ -362,6 +362,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 
 
 <script src="./season.js?v=20261012c"></script>
+<!-- 試合詳細の生配信とテロップ（配信のリンクが登録された試合だけ） -->
+<script src="./broadcast/bc-api.js?v=20261130"></script>
+<script src="./broadcast/bc-render.js?v=20261130b"></script>
+<script src="./broadcast/bc-live.js?v=20261130"></script>
 <script src="./live.js?v=20261020"></script>
 <script src="./alert.js?v=20261020"></script>
 <script src="./hit.js?v=20261020"></script>
@@ -535,6 +539,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const m=e.target.closest&&e.target.closest('[data-match]');if(m)location.href=pageUrl(S.comp,S.tab,m.dataset.match);}});
 
 function render(){
+  if(window.HSL_BC)HSL_BC.close(); // 一覧にもどったら生配信を閉じる
   const f={board:rBoard,schedule:rSchedule,standings:rStandings,grid:rGrid,tournament:rTournament,scorers:()=>rRanking(DATA.scorers,'得点'),assists:()=>rRanking(DATA.assists,'アシスト'),cards:rCards,awards:rAwards,analysis:rAnalysis}[S.tab]||rSchedule;
   $('main').innerHTML=f();
   const on=(id,k)=>{const el=$(id);if(el)el.addEventListener('change',e=>{S[k]=e.target.value;render();});};
@@ -832,6 +837,8 @@ function rMatch(){
   const phs=(d.photos||[]).filter(p=>dimg(p.url,800));
   const ph=phs.length?'<div class="sh"><h2>写真</h2></div><div class="mphotos">'+phs.map(p=>'<figure><a href="'+esc(dimg(p.url,1600))+'" target="_blank" rel="noopener"><img src="'+esc(dimg(p.url,800))+'" alt="'+esc(p.caption||'試合の写真')+'" loading="lazy" decoding="async" onerror="this.closest(\'figure\').remove()"></a>'+(p.caption||p.credit?'<figcaption>'+esc(p.caption||'')+(p.credit?'<span>撮影：'+esc(p.credit)+'</span>':'')+'</figcaption>':'')+'</figure>').join('')+'</div>':'';
   $('main').innerHTML='<a class="back" href="'+pageUrl(S.comp,S.tab)+'">‹ '+back+'に戻る</a>'+head+tl+stx+ph+lu+pk+off+note+'<div class="foot">'+esc(DATA.competition.name)+'　'+esc(m.matchId)+'</div>';
+  // 生配信（YouTube・Veo）とテロップ：プレーヤーは #main の外（ここの書き換えで映像が止まらない）
+  if(window.HSL_BC)HSL_BC.open(m.matchId,$('main'));
 }
 
 if(window.HSL_LIVE)HSL_LIVE.on(()=>{

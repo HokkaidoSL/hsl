@@ -1,8 +1,6 @@
 /* 配信グラフィック（TYPE 01 STANDARD）。1920×1080 を基準に作り、画面の大きさに合わせて縮める
    色・文字は brand/tokens.css の --bc-*（BROADCAST_SOURCE 第3章）。スコアバグに NORTH RIDGE は入れない */
 @import url("../brand/tokens.css");
-html,body{margin:0;background:transparent;overflow:hidden}
-body{font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
 .bcStage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;pointer-events:none;color:var(--bc-white)}
 .bcStage *{box-sizing:border-box}
 .bcNum{font-family:var(--font-bc);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}

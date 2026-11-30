@@ -18,7 +18,7 @@
 
   function create(stage, opt) {
     opt = opt || {};
-    var I = null, V = null, skew = 0, A = { emblems: {}, colors: {} };
+    var I = null, V = null, skew = 0, delay = 0, A = { emblems: {}, colors: {} };
     var live = {}; // いま出している演出の要素（キューID → 要素）
     var bigKey = '', bigV = -1, bigEl = null, bigStart = 0;
     stage.innerHTML =
@@ -53,7 +53,9 @@
       testEl.classList.toggle('bcHide', !info.test);
       bigV = -1;
     }
-    function setView(v) { if (!v || !v.ok) return; V = v; skew = v.now - Date.now(); }
+    /* delay：生配信の映像は実際より遅れて映るので、その分だけ表示を遅らせる（試合詳細のページ用。OBS は 0） */
+    function setView(v) { if (!v || !v.ok) return; V = v; skew = v.now - Date.now() - delay; }
+    function setDelay(ms) { if (V) skew += delay - ms; delay = ms; }
 
     function clockState(now) {
       var st = V.st, c = st.clock;
@@ -248,7 +250,7 @@
         if (fresh) { try { bigEl.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 400, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) {} }
       }
     }
-    return { setInfo: setInfo, setView: setView, tick: tick, team: team, now: function () { return Date.now() + skew; } };
+    return { setInfo: setInfo, setView: setView, setDelay: setDelay, tick: tick, team: team, now: function () { return Date.now() + skew; } };
   }
   /* 1920×1080 を画面の大きさに合わせて縮める（OBS は 1920×1080 なので等倍） */
   function fitStage(stage) {
