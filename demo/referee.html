@@ -292,6 +292,152 @@ function tcDot() {
 .tc-dot{display:inline-block;width:.72em;height:.72em;border-radius:50%;background:var(--tc);box-shadow:0 0 0 1px rgba(0,0,0,.18);margin-right:.35em;vertical-align:.02em;flex:none}
 </style>
 
+<!-- UiInputV4.html：入力の画面（公式記録入力・審判報告書）の見た目 v4（2026-11-30）。
+     運営ダッシュボード・チームページ・ホームページと同じ「白×黒×黄色」。各画面の </style> のあと、UiTheme のあとで読み込む（前の見た目を上書きする） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d6fa5;--blueL:#eef1f4;--ink:#0d1117;--sub:#5c6773;--line:#dde3e9;--bg:#f3f5f7;--canvas:#f3f5f7;
+  --red:#c8202f;--redL:#fbe3e5;--green:#2f7517;--greenL:#e7f3df;--yellow:#F6E14F;
+  --y:#F6E14F;--yl:#E3BE0B;--rb:#d62f3b;--num:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --shadow:0 1px 2px rgba(13,17,23,.06),0 1px 6px rgba(13,17,23,.06)}
+body{background:var(--canvas);color:var(--ink);font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+/* 上の段：白。両チームの色の線はそのまま */
+.appHeader{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.appTitle{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);font-size:12px;font-weight:900;letter-spacing:.16em}
+.appTitle::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px var(--yl);flex:none}
+.headMatch{color:var(--ink)}
+.saveState{color:var(--sub)}
+/* 得点：黒い箱・上に黄色の線（ホームページの得点表示と同じ） */
+.scoreBar .sc{background:#0a0c0f;color:#fff;border-radius:3px;border-top:3px solid var(--y);font:800 26px/1.15 var(--num);letter-spacing:.04em;padding:2px 14px 3px;min-width:92px}
+.scoreBar .pk{color:#c8d0d8;font-family:"Noto Sans JP",sans-serif}
+.scoreBar .tn{font-weight:900}
+.scoreBar .tn::before{width:5px;height:22px;border-radius:2px}
+/* 前半・後半 */
+.periodBar button{border-radius:999px;color:var(--ink)}
+.periodBar button.active{background:#0d1117;border-color:#0d1117;color:#fff}
+.clockBar .cbMain{background:var(--y);border-color:var(--y);color:#0d1117;border-radius:999px}
+.clockBar .cbMain.end{background:var(--rb);border-color:var(--rb);color:#fff}
+.clockBar .cbInfo{background:var(--blueL);color:var(--sub);border-radius:999px}
+.clockBar .cbNow{color:var(--ink);font-family:var(--num);font-size:15px;letter-spacing:.03em}
+.clockLock{color:var(--red)}
+/* カード・見出し */
+.card{border:0;border-radius:10px;box-shadow:var(--shadow)}
+.card h2{font-weight:900}
+.card h2::before{background:var(--ink);border-radius:0;width:4px}
+.lbl{color:var(--sub)}
+.req::after{background:var(--redL);color:var(--red);border-radius:999px;padding:1px 7px}
+.sub{color:var(--sub)}
+/* 入力 */
+input,select,textarea{border-color:#c9d1d9;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yl);outline-offset:0;border-color:var(--yl);box-shadow:none}
+input[readonly]{background:#f6f8fa}
+/* ボタン：主なボタンは黄色、選んでいるものは黒 */
+button{border-color:#c9d1d9;color:var(--ink)}
+.btnPrimary,#submitBtn.btnPrimary{background:var(--y);border-color:var(--y);color:#0d1117;font-weight:900}
+.btnPrimary:disabled{background:#e9eaec;border-color:#e9eaec;color:#8a949f;opacity:1}
+#submitBtn{border-radius:999px}
+.btnAdd{color:var(--ink);background:#fff;border-color:#b8c0c9;border-radius:10px}
+.btnGhost,.btnNext,.btnSub{color:var(--ink);background:#fff;border-color:var(--line);border-radius:999px}
+.btnDanger{color:var(--red);background:#fff;border-color:#f1b8be;white-space:nowrap}
+.otherBtns button{color:var(--ink);background:#fff;border-color:var(--line);border-radius:999px}
+.pick button{color:var(--ink)}
+.pick button.active,.seg button.active,.seqNums button.sel,.pkKickers button.sel{background:#0d1117;border-color:#0d1117;color:#fff}
+.seg button{color:var(--ink)}
+.cnt,.segCount{background:var(--blueL);color:var(--ink);font-family:var(--num);font-size:13px}
+.seg button.active .cnt,.seg button.active .segCount{background:var(--y);color:#0d1117}
+.linkBtn{color:var(--blue)}
+/* 知らせ：黄色の線 */
+.notice{background:#fff;border:0;border-radius:8px;color:var(--ink);box-shadow:var(--shadow),inset 4px 0 0 var(--yl)}
+.notice.fromRecord{background:#fff;box-shadow:var(--shadow),inset 4px 0 0 var(--blue)}
+.notice.fromRecord.unapproved{background:#fff;box-shadow:var(--shadow),inset 4px 0 0 var(--rb)}
+.hintBox{background:#fffbe0;border-color:#f3e08a;color:#4a3b00}
+.impGuide{background:#fff;border-color:var(--line)}
+.impGuide summary{color:var(--ink)}
+.requiredMsg,.error{background:var(--redL);color:var(--red)}
+.success,.allOk,.pkDone{background:var(--greenL);color:var(--green)}
+.success a{color:var(--green)}
+.suspNote{background:#fff;border:0;color:var(--red);box-shadow:var(--shadow),inset 4px 0 0 var(--rb)}
+.importantCard{border:0;box-shadow:var(--shadow),inset 0 4px 0 var(--rb)}
+.qNo{color:var(--red)}
+/* 試合の箱 */
+.matchBox{border-radius:8px}
+.matchBox .teams,.matchTeams{font-weight:900}
+.preview{background:#f6f8fa;border-color:var(--line)}
+.official{background:#fff;border-color:var(--line);border-radius:8px}
+.eventCard{border-color:var(--line);border-radius:8px}
+.eventCard.need{border-color:var(--rb);background:#fff}
+.timePreview,.keyPreview{color:var(--ink)}
+/* 数字は細い数字の字体（Barlow Condensed） */
+.ev .tm,.mRow .no,.nb .no,.tile .v,.keyDisplay,.pkScore,.scoreTable td.tot,.ctr .v,.sRow .num,.seqText{font-family:var(--num);letter-spacing:.02em}
+.mRow .no{font-size:19px}
+.ev .tm{font-size:20px}
+.keyDisplay{font-size:48px}
+/* メンバー：先発＝黒、控え＝黄、外＝灰 */
+.mRow .st button.on.s{background:#0d1117;border-color:#0d1117;color:#fff}
+.mRow .st button.on.b{background:var(--y);border-color:var(--y);color:#0d1117}
+.mRow .st button.on.o{background:#c9d1d9;border-color:#c9d1d9;color:#0d1117}
+.mRow.susp .nm{color:var(--red)}
+.counts .ng{color:var(--red)}
+/* 記録の一覧 */
+.ev{border-color:var(--line);border-radius:8px}
+.ev.cur{border-left:4px solid #0d1117}
+.ev.bad{border-color:var(--rb);background:#fff}
+.ev .warn{color:var(--red)}
+.ev.auto{background:#f6f8fa}
+.scoreTable th,.pkGrid th{background:#f6f8fa;color:var(--sub)}
+.scoreTable th,.scoreTable td,.pkGrid th,.pkGrid td{border-color:var(--line)}
+.pkGrid .o{color:var(--green)}.pkGrid .x{color:var(--red)}
+.pkNext{background:#fff;border-color:var(--line)}
+.pkBtns .ok{background:var(--green);border-color:var(--green)}
+.pkBtns .ng{background:var(--rb);border-color:var(--rb)}
+/* 試合中（1画面） */
+.sRow .num.act{color:var(--ink)}
+.sRow button.plus,.ctr button.plus{background:#0d1117;border-color:#0d1117;color:#fff}
+.qa button{color:var(--ink)}
+.qa button.undo{color:var(--red)}
+.qa button.undo.on{background:var(--rb);border-color:var(--rb);color:#fff}
+.lteam{border-radius:8px}
+.lteam .th .t{color:var(--ink);font-family:var(--num);font-size:16px}
+.nb{border-color:#0d1117;border-width:1.5px}
+.nb.has .ct{color:var(--ink)}
+.nb:active,.tile:active{background:var(--y)}
+.nb.off{border-color:var(--line);background:#f6f8fa}
+.tile{background:#f6f8fa;border-color:var(--line)}
+.undoMode .nb:not(:disabled),.undoMode .tile:not(:disabled){border-color:var(--rb);background:#fff5f6}
+.undoMode .nb:not(:disabled) .no{color:var(--red)}
+.tag.yel{background:var(--y);color:#0d1117}
+.tag.red{background:var(--rb)}
+.tag.bl{background:#e6f0f8;color:var(--blue)}
+.tag.on{background:var(--greenL);color:var(--green)}
+.checks .ng .ic{color:var(--red)}
+/* シート（事象入力・テンキー） */
+.sheetBackdrop{background:rgba(13,17,23,.55)}
+.sheet{border-radius:14px 14px 0 0}
+.keyGrid button{font-family:var(--num);font-size:28px}
+/* 新しく足すとき（削除ボタンがない）は、保存ボタンを横いっぱいに */
+.sheetActions .hidden+.btnPrimary{grid-column:1/-1}
+/* 下のタブ（スマホ）：選んでいるものは黒い文字と上の黄色の線 */
+.tabBar{background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:0;box-shadow:0 -1px 0 var(--line)}
+.tabBar button{color:#7d8792;font-weight:700;border-radius:0}
+.tabBar button.active{background:none;color:var(--ink);font-weight:900}
+.tabBar button.active::before{content:"";position:absolute;left:22%;right:22%;top:-3px;height:3px;background:var(--y);border-radius:0 0 3px 3px}
+.badge{background:var(--rb)}
+.badge.ok{background:var(--green)}
+.badge.ng{background:var(--rb)}
+/* パソコン・タブレット：タブは上に並べ、選んでいるものは黒 */
+.wide .tabBar{background:#fff;border:0;border-radius:999px;box-shadow:var(--shadow);padding:4px}
+.wide .tabBar button{border-radius:999px}
+.wide .tabBar button.active{background:#0d1117;color:#fff}
+.wide .tabBar button.active::before{display:none}
+.wide .wideNav button{color:var(--ink);border-color:var(--line)}
+.wide .wideNav button:hover{background:var(--blueL)}
+.wide .submitRow{background:rgba(255,255,255,.96);box-shadow:0 -1px 0 var(--line);border-top:0}
+/* 知らせ（下に出る） */
+.toast.err{background:var(--red)}
+.toast.ok{background:#0d1117}
+</style>
+
 </head>
 <body data-mode="match" data-event="warning">
 
