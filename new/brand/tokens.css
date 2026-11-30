@@ -1,0 +1,36 @@
+/* NORTH BEYOND. / NORTH RIDGE ― 共通デザイントークン（Web・SNS画像・配信グラフィックで同じ名前を使う）
+   ・Web の色・形の正本は hsl.css（DESIGN.md、2026-11-29 決定の 白×黒×黄）。ここはその値を読み、ブランドと配信の名前を足すだけ
+   ・NORTH RIDGE の色は、連盟ロゴの4色（緑・黄・空・青）。新しい色は作らない
+   ・配信（TYPE 01 STANDARD）の色は BROADCAST_SOURCE 第3章の値。Web の色と混ぜない
+   ・クラブ色は ここに書かない（管理システムのチームカラー → team-colors.json → 予備の色 の順に、画面側で決める） */
+:root{
+  /* ブランド */
+  --hsl-ink:var(--ink,#0d1117);
+  --hsl-paper:var(--bg,#f3f5f7);
+  --hsl-white:#ffffff;
+  --ridge-green:#78B549;   /* ロゴの色 */
+  --ridge-yellow:#F6E14F;  /* ロゴの色・操作のアクセント（Web の --logo-y と同じ） */
+  --ridge-sky:#87CAE8;     /* ロゴの色 */
+  --ridge-blue:#49ADE9;    /* ロゴの色 */
+  --ridge-north:#101D29;   /* 大きな画面・配信の補助の暗い面（Web の地には使わない） */
+  --ridge-band:linear-gradient(90deg,var(--ridge-green) 0 25%,var(--ridge-yellow) 0 50%,var(--ridge-sky) 0 75%,var(--ridge-blue) 0);
+  /* 文字 */
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-num:"Barlow Condensed","Noto Sans JP",sans-serif;          /* Web・SNS の数字 */
+  --font-bc:"Barlow Semi Condensed","Noto Sans JP",sans-serif;      /* 配信の数字・英字 */
+  /* 配信 TYPE 01 STANDARD（BROADCAST_SOURCE 3-2） */
+  --bc-black:#151719;
+  --bc-white:#FFFFFF;
+  --bc-clock:#F4F4F4;
+  --bc-sub:#BFC1C4;
+  --bc-rule:#414348;
+  --bc-yellow:#F4D331;
+  --bc-red:#E42335;
+  --bc-in:#50CF79;
+  --bc-out:#F04F55;
+  --bc-safe:48px;
+  /* 動き（BROADCAST_SOURCE 3-5・27章） */
+  --motion-in:300ms;
+  --motion-big:400ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+}
