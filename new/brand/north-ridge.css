@@ -1,0 +1,37 @@
+/* NORTH RIDGE の飾り（Web）。すべてのCSSのあとで読み、<html data-hsl-brand="ridge"> のときだけ効く。
+   ・決まっていること（DESIGN.md：白×黒×黄、トップの得点表示、丸い操作部品、黄色の状態表示）は変えない。飾りを足すだけ
+   ・飾りは 見出しの印・トップの背景の模様・フッターの帯とことば の3つ
+   ・外すとき：各ページの <link ... brand/north-ridge.css> と data-hsl-brand を消す（または data-hsl-brand を消すだけ）で元どおり */
+
+/* 1. 見出しの印：英字の小見出しの前に、ロゴの4色の稜線（NORTH RIDGE） */
+/*    （大会記録の小見出し .sh は、左の縦線が大会の色を表しているので、印を足さない） */
+html[data-hsl-brand="ridge"] :is(.sech,.sechead) h2 small::before{
+  content:"";display:inline-block;flex:none;width:24px;height:15px;margin-right:8px;vertical-align:-1px;
+  background:url("./ridge-mark.svg") left center/contain no-repeat
+}
+
+/* 2. トップの得点表示の背景：斜めの細い線の代わりに、白い稜線の模様をうすく（得点表示は変えない） */
+html[data-hsl-brand="ridge"] .hero:before{
+  background:url("./ridge-pattern-white.svg") right -40px top -36px/560px auto no-repeat;opacity:.06
+}
+html[data-hsl-brand="ridge"] .hero:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ridge-band);pointer-events:none
+}
+
+/* 3. フッター：上にロゴの4色の帯（いまの3色の線をそろえる）と、ことば NORTH BEYOND. */
+html[data-hsl-brand="ridge"] .ft .tri{height:4px;background:var(--ridge-band)}
+html[data-hsl-brand="ridge"] .ft .in{position:relative}
+html[data-hsl-brand="ridge"] .ft .fb::after{
+  content:"NORTH BEYOND.　北から、その先へ。";display:block;margin-top:14px;
+  font:800 13px/1.4 var(--font-num);letter-spacing:.16em;color:var(--muted)
+}
+html[data-hsl-brand="ridge"] .ft.dk{
+  background:var(--bg) url("./ridge-pattern-faint.svg") right -60px bottom -90px/420px auto no-repeat
+}
+@media(max-width:600px){
+  html[data-hsl-brand="ridge"] .hero:before{background-size:300px auto;background-position:right -60px top -20px}
+  html[data-hsl-brand="ridge"] .ft.dk{background-size:260px auto;background-position:right -50px bottom -60px}
+}
+@media(prefers-reduced-motion:reduce){html[data-hsl-brand="ridge"]{scroll-behavior:auto}}
+/* 印刷では飾りを出さない */
+@media print{html[data-hsl-brand="ridge"] :is(.sech,.sechead) h2 small::before{display:none}}
